@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily English</title>
+<meta name="claude:search" content="An English workbook for learners from foundation to upper-intermediate level. It has twenty grammar units with rules, examples and tests, pronunciation lessons with minimal-pair listening and shadowing, spaced-repetition vocabulary decks, writing lessons and tasks with live checks and model answers, speaking lessons and practice situations, and a mistakes notebook. It looks like a printed grammar workbook with blue ink and numbered unit boxes. Also called an English course, grammar practice site or self-study workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday self-study: calm, encouraging, clear
+   IDEA a printed English grammar workbook: blue-ink unit boxes, rule panels, ruled exercise lines, a contents page
+   PICTURE the progress map: every unit, lesson, deck and task as a numbered square that fills in blue
+   COLOUR white paper, ink, ballpoint blue as the dominant field, lime highlighter for what is next
+   TYPE Newsreader 700 for headings and numbers + Atkinson Hyperlegible for reading
+   LAYOUT blue header band; Home: title and next-up left, progress map right; lessons: rules left, practice right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5a5f6b,#a6abb6);--line:light-dark(#e2e5ec,#2a2e37);--soft:light-dark(#f4f6fc,#151820);--card:light-dark(#ffffff,#161a22);--blue:light-dark(#2340c9,#8a9fff);--bluef:light-dark(#2340c9,#1c2a78);--blues:light-dark(#e9edff,#1b2245);--hi:#d4f15a;--ok:light-dark(#17794a,#5fd39a);--okb:light-dark(#e4f5eb,#11301f);--bad:light-dark(#c9302c,#ff8a87);--badb:light-dark(#fdeceb,#3a1918)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Newsreader",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);text-wrap:balance}h2{font-size:25px}h3{font-size:20px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.soft{background:var(--soft);border-block:1px solid var(--line)}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--bluef);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border:2px solid #fff;display:grid;place-items:center;font:700 22px "Newsreader",Georgia,serif;flex:none}
+.tl{font-size:28px}.sub{font-size:14px;opacity:.9}
+.chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;order:2}.gear{order:3}
+.chip{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;font-weight:700}
+.icob{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.icob.dark{color:var(--ink);border-color:var(--line)}.icob svg,.btn svg,.say svg{width:20px;height:20px}
+@media(max-width:640px){.gear{margin-left:auto}.chips{order:4;flex-basis:100%;margin-left:0}.chip{padding:4px 10px}.sub{display:none}}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .pad{padding:0 max(5vw,16px)}.tabs .in{max-width:1240px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:14px 11px 11px;text-decoration:none;color:var(--mut);font-weight:700;font-size:16px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--blue)}
+.badge{background:var(--bad);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;line-height:20px}
+.btn{min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;max-width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1115)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}.btn:disabled{opacity:.45;cursor:not-allowed}
+:is(.btn,.tabs a,.opt,.tile,.urow,.icob,.chipb,.dk,.say,summary,.pl,.next):focus-visible,:is(input,textarea,select):focus{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sb{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.lbl{font-size:15px;color:var(--mut);font-weight:700;margin:0 0 6px;display:block}
+.mut{color:var(--mut)}.small{font-size:15px}.okt{color:var(--ok);font-weight:700}.badt{color:var(--bad);font-weight:700}
+.lead{font-size:19px;max-width:62ch;margin:12px 0 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.bigcount{text-align:right}.bigcount b{font-size:52px;display:block;line-height:1;color:var(--blue)}.bigcount b span{font-size:24px;color:var(--mut)}.bigcount>span{font-size:15px;color:var(--mut)}
+body:not(.ai) .needs-ai,body:not(.tts) .needs-tts,body:not(.dict) .needs-dict,body.tts .no-tts{display:none!important}
+input[type=text],textarea,select{font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;min-height:44px;width:100%}
+textarea{line-height:1.7;resize:vertical;display:block}
+textarea.ruled{font-size:17px;line-height:30px;padding:6px 14px;background-image:repeating-linear-gradient(transparent 0 29px,var(--blues) 29px 30px);background-attachment:local;background-position:0 6px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 0}label input[type=text]{margin-top:6px;font-weight:400}
+mark{background:linear-gradient(transparent 40%,var(--hi) 40%);color:inherit;padding:0 .1em}
+.lv{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.lv-A2{background:var(--blues);border-color:transparent;color:var(--blue)}.lv-B1{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1115)}.lv-B2{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.okchip{background:var(--okb);border-color:transparent;color:var(--ok)}.badchip{background:var(--badb);border-color:transparent;color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--mut)}tbody th{font-weight:700}
+@media(max-width:600px){table{font-size:15px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;font-weight:700}.stack td:empty{display:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="logo" aria-hidden="true">Aa</div>
+  <div><div class="disp tl">Daily English</div><div class="sub">Grammar · Pronunciation · Vocabulary · Writing · Speaking</div></div>
+  <div class="chips"><span class="chip" id="hstreak">0-day streak</span><span class="chip" id="hdone">0 lessons</span></div>
+  <button class="icob gear" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="pad"><div class="in" id="tabs">
+  <a href="#home" data-tab="home">Home</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#pronunciation" data-tab="pronunciation">Pronunciation</a><a href="#vocabulary" data-tab="vocabulary">Vocabulary</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#review" data-tab="review">Review <span class="badge" id="rvbadge" hidden></span></a>
+</div></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.next{display:grid;gap:6px;margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--blues);color:var(--ink);text-decoration:none;border:2px solid var(--blue);position:relative}
+.next .disp{font-size:28px}.next .go{justify-self:start;margin-top:6px;background:var(--hi);color:#15171c;font-weight:700;padding:6px 14px;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:24px}
+.stats>div{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}
+.stats b{display:block;font:700 36px/1 "Newsreader",Georgia,serif;color:var(--ink)}
+.map h2{margin-bottom:4px}.mrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ml{font-weight:700;font-size:15px;padding-top:8px}
+.tiles{display:flex;flex-wrap:wrap;gap:5px}
+.tile{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:6px;text-decoration:none;color:var(--mut);font:700 15px "Newsreader",Georgia,serif;background:var(--card)}
+.tile.tried{border-color:var(--blue);color:var(--blue)}.tile.done{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1115)}
+.tile.nxt{background:var(--hi);border-color:#15171c;color:#15171c;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--hi) 55%,transparent)}}
+.tile.deck{width:auto;padding:0 10px;font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;background:linear-gradient(to top,var(--blues) var(--p),var(--card) var(--p))}
+.tile.deck.done{background:var(--blue)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:12px}.legend .tile{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;animation:none}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.plan{border-top:2px solid var(--ink);margin:12px 0 8px}.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pl>span:last-child{display:grid}.box{width:40px;height:40px;border:2px solid var(--blue);border-radius:6px;display:grid;place-items:center;color:light-dark(#fff,#0f1115)}.box svg{width:22px;height:22px}.pl.ok .box{background:var(--blue)}.pl.ok b{text-decoration:line-through;text-decoration-color:var(--blue)}
+.tips{padding-left:20px;margin:10px 0 0}.tips li{margin-bottom:6px}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow{grid-template-columns:minmax(0,1fr);gap:6px}.ml{padding-top:0}.tile{width:34px;height:34px;font-size:14px}}
+.crumb{color:var(--mut);margin-bottom:14px}.crumb a{color:var(--mut)}
+.grp{margin:30px 0 10px;font-size:22px}
+.ulist{border-top:2px solid var(--ink)}
+.urow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.urow:hover{background:var(--soft)}.urow .ut{display:grid;gap:2px}
+.un{width:44px;height:44px;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font:700 20px "Newsreader",Georgia,serif;border-radius:6px}
+.urow.done .un{background:var(--blue);color:light-dark(#fff,#0f1115)}.us{white-space:nowrap;font-size:15px}
+@media(max-width:560px){.urow .ut .small{display:none}}
+.lhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-bottom:26px}
+.unitbox{width:76px;height:76px;background:var(--blue);color:light-dark(#fff,#0f1115);display:grid;place-items:center;font:700 38px "Newsreader",Georgia,serif;border-radius:8px}
+.lhead h1{margin-top:8px}
+@media(max-width:560px){.lhead{grid-template-columns:minmax(0,1fr)}.unitbox{width:56px;height:56px;font-size:28px}}
+.lgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+@media(max-width:940px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lside{display:grid;gap:20px}
+.jump{margin-top:14px}@media(min-width:941px){.jump{display:none}}
+.rule{padding:18px 0;border-bottom:1px solid var(--line)}.rule:first-child{border-top:2px solid var(--ink)}
+.rule h2{font-size:22px}.rule p{margin:8px 0 0;max-width:66ch}
+.exs{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.exs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:17px}
+body:not(.tts) .exs li{grid-template-columns:minmax(0,1fr)}
+.say{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0}.say svg{width:16px;height:16px}
+.tblw{margin-top:20px;border:1px solid var(--line);border-radius:12px}.tblw table{margin:0}.tblw thead th{background:var(--soft)}
+.sec{margin-top:30px}.sec>p{margin:8px 0 0}
+.errs{display:grid;gap:10px;margin-top:12px}.er{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.er p{margin:0;display:flex;gap:10px;align-items:flex-start}.er .w{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--bad)}.er .r{font-weight:700;margin-top:6px}.er .small{margin-top:6px;display:block}
+.mk{width:22px;height:22px;border-radius:4px;display:inline-grid;place-items:center;font-weight:700;font-size:14px;flex:none;text-decoration:none}
+.mk.y{background:var(--okb);color:var(--ok)}.mk.n{background:var(--badb);color:var(--bad)}
+.quiz h2{font-size:24px}
+.qi{padding:14px 0;border-bottom:1px solid var(--line)}.qi.ok{box-shadow:inset 3px 0 0 var(--ok);padding-left:12px}.qi.no{box-shadow:inset 3px 0 0 var(--bad);padding-left:12px}
+.qq{margin:0 0 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-weight:700}
+.qn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.opts{display:grid;gap:6px}
+.opt{min-height:44px;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--blues)}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--bad);background:var(--badb);text-decoration:line-through}
+.opt.big{font:700 24px "Newsreader",Georgia,serif;text-align:center;min-height:64px}
+.x{font-size:15px;color:var(--mut);margin:8px 0 0}.ans{font-size:15px;color:var(--bad);margin-top:6px}
+.qres{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}.qres .disp{font-size:34px;color:var(--blue)}
+.quiz>.btn{margin-top:16px}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.note{background:var(--hi);color:#15171c;padding:8px 12px;border-radius:8px;font-size:15px}
+.sh{padding:14px 0;border-bottom:1px solid var(--line)}.shs{font-size:20px;margin:0 0 8px}
+.shs .hit{background:var(--okb);color:var(--ok);border-radius:4px;padding:0 3px}.shs .miss{background:var(--badb);color:var(--bad);border-radius:4px;padding:0 3px}
+.mic[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chipb{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px}.chipb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.vgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.vcard{min-height:330px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid var(--blue);border-radius:16px;padding:clamp(18px,3vw,32px);background:var(--card)}
+.vw{font:700 clamp(42px,8vw,76px)/1.05 "Newsreader",Georgia,serif;text-align:center;margin:24px 0;overflow-wrap:anywhere}
+.vback{border-top:1px solid var(--line);padding-top:14px}.vm{font-size:20px;font-weight:700;margin:0 0 8px}.vback p:last-child{margin:0}
+.decks{display:grid;gap:4px;margin:12px 0}.dk{display:grid;gap:6px;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
+.bar{display:flex;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;background:var(--blue)}.bar i.l{background:var(--blues);background:color-mix(in srgb,var(--blue) 30%,transparent)}
+.tgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:940px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.qtext{font-size:19px;font-weight:700;margin:0 0 12px}
+.chk{list-style:none;padding:0;margin:8px 0 0}.chk li{border-bottom:1px solid var(--line)}.chk label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;margin:0;padding:8px 0;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.model{white-space:pre-wrap;margin:12px 0;font-size:17px;line-height:1.7}
+.checks{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:16px}
+.bigq{font:700 clamp(24px,3.2vw,34px)/1.2 "Newsreader",Georgia,serif;margin:10px 0 14px;text-wrap:balance}
+.partial{color:var(--mut);font-style:italic;min-height:1.4em;font-size:16px;margin:6px 0}
+.ph{font-size:17px;margin:14px 0 2px}.ph+p{margin:0}
+.fb{margin-top:20px}.fbtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.levelbox{background:var(--blue);color:light-dark(#fff,#0f1115);padding:10px 18px;text-align:center;border-radius:8px}.levelbox span{font-size:14px;font-weight:700}.levelbox b{display:block;font:700 54px/1 "Newsreader",Georgia,serif}
+.crit{display:grid;gap:8px}.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start;padding-bottom:8px;border-bottom:1px solid var(--line)}.cr .lv{justify-self:start}
+.fb h3{margin:22px 0 8px}.up{padding:10px 0;border-bottom:1px solid var(--line)}
+.nextstep{background:var(--hi);color:#15171c;padding:10px 14px;border-radius:8px;font-weight:700;margin-top:16px}
+.load{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}.load i{display:block;height:100%;width:40%;background:var(--blue);animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(max-width:560px){.fbtop,.cr{grid-template-columns:minmax(0,1fr)}.levelbox{justify-self:start}}
+.rvw{max-width:760px}
+.ov{position:fixed;inset:0;background:rgba(10,10,14,.5);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:50;overflow:auto}.ov.open{display:flex}
+.panel{background:var(--bg);border-radius:16px;max-width:520px;width:100%;padding:24px;border:1px solid var(--line)}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:8px}.dot.ok{background:var(--ok)}.dot.warn{background:#d99a00}
+</style>
+
+<main id="view"><section class="band"><div class="wrap"><h1>Opening your workbook…</h1></div></section></main>
+
+<footer><div class="wrap"><span id="sync"><i class="dot"></i>Saved in this browser</span><span>Lessons, examples and model answers were written for this workbook.</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="panel">
+  <div class="row sb"><h2 id="ovh">Settings</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
+  <label>Your name<input id="s-name" type="text" autocomplete="given-name"></label>
+  <div class="row" style="margin-top:18px"><button class="btn" data-act="ssave">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="small" id="sync2"></p>
+  <p class="small mut">Moving to another browser or device? Copy a backup here, then paste it into “Restore backup” there.</p>
+  <div class="row"><button class="btn ghost sm" data-act="backup">Copy backup</button><button class="btn ghost sm" data-act="restore">Restore backup</button><button class="btn ghost sm" data-act="reset" id="resetb">Reset all progress</button></div>
+</div></div>
+<div class="ov" id="rst" role="dialog" aria-modal="true" aria-labelledby="rsh"><div class="panel">
+  <div class="row sb"><h2 id="rsh">Restore a backup</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
+  <p class="small mut">Paste the backup text you copied. This replaces the progress saved here.</p><textarea id="rstt" rows="8" aria-label="Backup text"></textarea>
+  <div class="row" style="margin-top:14px"><button class="btn blue" data-act="dorestore">Restore</button><button class="btn ghost" data-act="close">Cancel</button></div>
+</div></div>
+<div class="ov" id="cpy" role="dialog" aria-modal="true" aria-labelledby="cph"><div class="panel">
+  <div class="row sb"><h2 id="cph">Copy this text</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
+  <p class="small mut">Select all, copy, then paste it where you need it.</p><textarea id="cpyt" rows="10" readonly></textarea>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const GRAMMAR=[
+{id:'g1',lvl:'A2',t:'Sentence basics and “be”',why:'Every English sentence needs a subject and a verb. Getting this right fixes many small errors at once.',
+rules:[
+['Subject → verb → object','English uses a fixed order: <b>subject → verb → object → place → time</b>. If you change the order, the sentence usually becomes wrong or changes meaning.',['My brother works in Bandung.','We watched a film at home last night.']],
+['Every sentence needs a verb','In Indonesian you can say “Dia sangat baik” with no verb. English cannot do this. Before an adjective, a noun or a place, use a form of <b>be</b>: am, is, are, was, were.',['She is very kind.','The meeting was long.','They are engineers.']],
+['There is / there are','To say that something exists, use <b>there is</b> (singular) or <b>there are</b> (plural). Do not use “have” for this.',['There are three parks near my house.','There was a problem with the internet.']],
+['“It” as an empty subject','Weather, time, distance and some feelings need <b>it</b> as the subject, even though “it” means nothing.',['It is raining.','It takes two hours to get there.','It is important to sleep well.']]],
+err:[['She very busy today.','She is very busy today.','An adjective needs “be” before it.'],['In my city have many malls.','There are many malls in my city.','Use “there is / there are” for existence.'],['Is raining again.','It is raining again.','English always needs a subject, even an empty “it”.']],
+quiz:[['mc','My parents ___ teachers.',['is','are','be'],1,'“Parents” is plural, so the verb is “are”.'],
+['gap','The weather ___ very hot yesterday.',['was'],'Past time and a singular subject: “was”.'],
+['mc','Which sentence is correct?',['In Jakarta have a lot of traffic.','There is a lot of traffic in Jakarta.','Jakarta there is a lot of traffic.'],1,'“There is” shows that something exists.'],
+['gap','___ is ten o’clock now.',['it'],'Time needs the empty subject “it”.'],
+['mc','Choose the correct word order.',['I every day drink coffee.','I drink coffee every day.','Every day coffee I drink.'],1,'Subject → verb → object → time.'],
+['gap','There ___ two problems with this plan.',['are'],'“Two problems” is plural: “there are”.']]},
+
+{id:'g2',lvl:'A2',t:'Nouns: plurals, countable and uncountable',why:'Indonesian does not mark plurals the way English does, so the missing -s is one of the most common learner errors.',
+rules:[
+['Plural nouns','After numbers and words like <b>many, several, a few, both</b>, English nouns take <b>-s</b> or <b>-es</b>. A consonant + y becomes <b>-ies</b>. Some plurals are irregular.',['three students · two boxes · many countries','man → men · child → children · person → people']],
+['Uncountable nouns','Some nouns have no plural and never take a/an: <b>information, advice, equipment, furniture, luggage, news, research, traffic, money, homework, knowledge</b>. Count them with a unit: <b>a piece of</b>, <b>an item of</b>.',['She gave me some useful advice.','Here is a piece of information.']],
+['Quantity words','<b>many / a few / few</b> go with countable nouns. <b>much / a little / little</b> go with uncountable nouns. <b>a lot of, some, any</b> go with both. “Few” and “little” without “a” sound negative: not enough.',['How many emails did you get?','We don’t have much time.','Only a few people came. (some)','Few people came. (almost nobody)']],
+['One of the + plural','After <b>one of</b>, the noun is plural, but the verb agrees with “one”.',['One of my friends lives in Surabaya.']]],
+err:[['I have many homework.','I have a lot of homework.','“Homework” is uncountable.'],['She gave me some advices.','She gave me some advice.','“Advice” has no plural.'],['One of my friend is a doctor.','One of my friends is a doctor.','“One of” + plural noun + singular verb.']],
+quiz:[['mc','How ___ people came to the meeting?',['much','many','little'],1,'“People” is countable and plural.'],
+['gap','Can you give me some ___? (advice / advices)',['advice'],'“Advice” is uncountable, so it never takes -s.'],
+['mc','There isn’t ___ milk left.',['many','much','a few'],1,'“Milk” is uncountable.'],
+['gap','Three ___ (child) were playing outside.',['children'],'Irregular plural: child → children.'],
+['mc','Which is correct?',['two luggages','two pieces of luggage','two luggage'],1,'Count uncountable nouns with a unit.'],
+['mc','The test was hard. ___ students passed, so the teacher was disappointed.',['A few','Few','Little'],1,'“Few” means “not enough”, which fits the disappointment.']]},
+
+{id:'g3',lvl:'A2',t:'Articles: a, an, the, or nothing',why:'Indonesian has no articles, so they need deliberate rules. Native speakers notice article errors immediately.',
+rules:[
+['a / an','Use <b>a / an</b> for one countable thing mentioned for the first time, and for jobs. Choose by <b>sound</b>, not spelling: <b>a</b> before a consonant sound, <b>an</b> before a vowel sound.',['She is an engineer.','I saw a dog in the park.','an hour · a university · an MBA']],
+['the','Use <b>the</b> when the listener knows which one: it was mentioned before, it is unique, or it is a superlative. Also use it with rivers, seas, oceans, deserts, mountain ranges and plural or “united” country names.',['I bought a bike and a scooter. The bike was cheaper.','the sun · the internet · the best day','the Nile · the Pacific · the Sahara · the Alps · the Netherlands · the UK']],
+['No article','Use no article for things in general (plural or uncountable), for most countries, cities, continents, single mountains and lakes, and in fixed phrases.',['Cats are independent.','Money isn’t everything.','Indonesia · Jakarta · Asia · Mount Bromo · Lake Toba','go to work · at home · by bus · have lunch']]],
+err:[['He is engineer.','He is an engineer.','Jobs need a / an.'],['The life is short.','Life is short.','General ideas take no article.'],['I visited the Indonesia and Netherlands.','I visited Indonesia and the Netherlands.','Most countries take no article; plural names take “the”.']],
+quiz:[['mc','She wants to be ___ architect.',['a','an','the'],1,'“Architect” starts with a vowel sound.'],
+['mc','I bought a bike and a scooter. ___ bike was cheaper.',['A','The','(no article)'],1,'The bike was already mentioned.'],
+['mc','___ honesty is important in any relationship.',['The','(no article)','An'],1,'A general, uncountable idea takes no article.'],
+['mc','We flew over ___ Alps.',['(no article)','the','an'],1,'Mountain ranges take “the”.'],
+['gap','It takes ___ hour to get there.',['an'],'“Hour” starts with a vowel sound: /aʊ/.'],
+['mc','Which is correct?',['I go to the bed at 11.','I go to bed at 11.','I go to a bed at 11.'],1,'“Go to bed” is a fixed phrase with no article.']]},
+
+{id:'g4',lvl:'A2',t:'Present simple and present continuous',why:'These two tenses describe your life and what is happening now. Mixing them up changes the meaning.',
+rules:[
+['Present simple','Use it for <b>habits, facts, routines and timetables</b>. With he / she / it, add <b>-s</b> or <b>-es</b>. Questions and negatives use <b>do / does</b> + base verb.',['She works in a bank.','Water boils at 100°C.','Does he drive to work? He doesn’t drive.']],
+['Present continuous','Use <b>am / is / are + -ing</b> for actions <b>happening now</b>, temporary situations and changing trends.',['I’m reading a great book at the moment.','More people are working from home these days.']],
+['State verbs','Verbs for thoughts, feelings and possession are usually <b>not</b> used in the continuous: <b>know, like, love, want, need, believe, understand, own, seem, mean</b>.',['I know the answer. (not “am knowing”)','This bag belongs to my sister.']],
+['Frequency words','<b>always, usually, often, sometimes, rarely, never</b> go <b>before</b> the main verb but <b>after</b> “be”.',['I usually walk to work.','She is always late.']]],
+tbl:[['','Present simple','Present continuous'],['Positive','He works.','He is working.'],['Negative','He doesn’t work.','He isn’t working.'],['Question','Does he work?','Is he working?']],
+err:[['She work in a bank.','She works in a bank.','He / she / it adds -s.'],['I am knowing the answer.','I know the answer.','“Know” is a state verb.'],['He don’t like coffee.','He doesn’t like coffee.','Use does / doesn’t with he / she / it.']],
+quiz:[['mc','Water ___ at 100°C.',['boil','boils','is boiling'],1,'A scientific fact: present simple with -s.'],
+['mc','Be quiet! The baby ___.',['sleeps','is sleeping','sleep'],1,'Happening now: present continuous.'],
+['gap','My sister ___ (not / eat) meat.',['doesn\'t eat','does not eat'],'A habit, he / she / it: doesn’t + base verb.'],
+['mc','I ___ what you mean.',['am understanding','understand','understands'],1,'“Understand” is a state verb.'],
+['mc','Which is correct?',['She always is late.','She is always late.','Always she is late.'],1,'Frequency words go after “be”.'],
+['gap','More people ___ (work) from home these days.',['are working'],'A changing trend: present continuous.']]},
+
+{id:'g5',lvl:'A2',t:'Past simple and past continuous',why:'Indonesian shows time with words like “kemarin” or “sudah”. English also changes the verb, every time.',
+rules:[
+['Past simple','Use it for <b>finished actions at a finished time</b>. Regular verbs add <b>-ed</b>; many common verbs are irregular. Questions and negatives use <b>did</b> + base verb.',['We bought a car last month.','I didn’t see the message.','Did you call her?']],
+['Common irregular verbs','go → went · see → saw · take → took · make → made · get → got · buy → bought · think → thought · teach → taught · write → wrote · speak → spoke · leave → left · tell → told',[]],
+['Past continuous','Use <b>was / were + -ing</b> for an action <b>in progress</b> at a past moment, often interrupted by a shorter action in the past simple. Use <b>when</b> before the short action and <b>while</b> before the long one.',['I was watching TV when the power went out.','While they were walking home, it started to rain.']]],
+tbl:[['','Past simple','Past continuous'],['Positive','She called.','She was calling.'],['Negative','She didn’t call.','She wasn’t calling.'],['Question','Did she call?','Was she calling?']],
+err:[['Yesterday I go to the office.','Yesterday I went to the office.','Past time needs a past verb.'],['Did you went to the party?','Did you go to the party?','After “did”, use the base form.'],['When I was arriving, they ate dinner.','When I arrived, they were eating dinner.','Short action: past simple. Background action: past continuous.']],
+quiz:[['gap','We ___ (buy) a new car last month.',['bought'],'Irregular: buy → bought.'],
+['mc','I ___ TV when the power went out.',['watched','was watching','watch'],1,'An action in progress, interrupted.'],
+['mc','She didn’t ___ the email.',['send','sent','sending'],0,'After “didn’t”, use the base form.'],
+['gap','While they ___ (walk) home, it started to rain.',['were walking'],'The longer background action.'],
+['mc','What ___ you do last weekend?',['did','were','do'],0,'A past simple question uses “did”.'],
+['gap','He ___ (teach) English in Japan in 2019.',['taught'],'Irregular: teach → taught.']]},
+
+{id:'g6',lvl:'A2',t:'Talking about the future',why:'English has several future forms, and each sends a slightly different message.',
+rules:[
+['will','Use <b>will</b> for decisions made at the moment of speaking, offers, promises and predictions based on opinion.',['The phone’s ringing. I’ll get it!','I think it will be a good year.']],
+['be going to','Use <b>be going to</b> for plans you have already decided, and predictions based on evidence you can see now.',['I’m going to study engineering next year.','Look at those clouds. It’s going to rain.']],
+['Present continuous and present simple','Use the <b>present continuous</b> for fixed arrangements with a time and place. Use the <b>present simple</b> for timetables.',['I’m meeting my manager at 10 tomorrow.','The train leaves at 6:45.']],
+['After when, if, before, as soon as','In future meaning, these words are followed by the <b>present simple</b>, not “will”.',['I’ll call you when I arrive.','We’ll start as soon as everyone is here.']]],
+err:[['I will call you when I will arrive.','I will call you when I arrive.','No “will” after “when”.'],['I am go to visit my aunt next week.','I am going to visit my aunt next week.','The form is “be going to + verb”.'],['Do you will come tomorrow?','Will you come tomorrow?','“Will” goes before the subject in questions.']],
+quiz:[['mc','The phone is ringing. — I ___ get it!',['’ll','am going to','get'],0,'A decision at the moment of speaking.'],
+['mc','Look at that sky! It ___ rain.',['is going to','will to','rains'],0,'A prediction with evidence now.'],
+['mc','I ___ my dentist at 4 p.m. tomorrow. It’s booked.',['see','am seeing','will seeing'],1,'A fixed arrangement.'],
+['gap','Call me as soon as you ___ (get) home.',['get'],'Present simple after “as soon as”.'],
+['mc','The train ___ at 6:45 tomorrow morning.',['leaves','is leave','will leaving'],0,'A timetable: present simple.'],
+['mc','I’ve decided. I ___ study engineering.',['am going to','will be study','going'],0,'A plan already decided.']]},
+
+{id:'g7',lvl:'A2',t:'Questions and negatives',why:'English questions need a helper verb and a special word order. Getting them right makes you sound much more fluent.',
+rules:[
+['Helper verb + subject + main verb','Most questions put an auxiliary (<b>do, does, did, have, be, can, will</b>) before the subject. A question word goes first.',['Do you live near here?','Where did you study?','Have they finished?']],
+['Subject questions','When <b>who</b> or <b>what</b> is the subject, there is no do / did, and the word order stays like a statement.',['Who called you? (not “Who did call you?”)','What happened?']],
+['Indirect questions','After polite openings like <b>Could you tell me…</b> or <b>Do you know…</b>, use statement order and no do / did.',['Could you tell me where the station is?','Do you know what time the shop opens?']],
+['Question tags','A short tag checks information: positive sentence → negative tag, negative sentence → positive tag.',['You’re coming, aren’t you?','She hasn’t replied, has she?']]],
+err:[['Where you live?','Where do you live?','Questions need a helper verb.'],['Who did call you?','Who called you?','“Who” is the subject, so no “did”.'],['Can you tell me where is the bank?','Can you tell me where the bank is?','Indirect questions use statement order.']],
+quiz:[['mc','___ she speak Japanese?',['Do','Does','Is'],1,'He / she / it: does.'],
+['gap','Where ___ you go on holiday last year?',['did'],'Past simple question.'],
+['mc','Who ___ the window?',['did break','broke','breaked'],1,'A subject question: no “did”.'],
+['mc','Do you know what time ___?',['does the shop open','the shop opens','opens the shop'],1,'Indirect question: statement order.'],
+['gap','She hasn’t replied, ___ she?',['has'],'Negative sentence → positive tag.'],
+['mc','I ___ like spicy food.',['don’t','not','am not'],0,'Negative present simple: don’t + verb.']]},
+
+{id:'g8',lvl:'A2',t:'Prepositions of time and place',why:'Small words, big effect. Prepositions are often translated directly from Indonesian, and that causes errors.',
+rules:[
+['Time: at, on, in','<b>at</b> for clock times and points (at 7, at night, at the weekend). <b>on</b> for days and dates (on Monday, on 14 May). <b>in</b> for months, years, seasons and parts of the day (in May, in 2025, in the morning).',['The meeting is at 9:30.','I was born in 1998.','See you on Friday.']],
+['Place: at, on, in','<b>at</b> for a point or an event (at the bus stop, at work). <b>on</b> for surfaces, floors and public transport (on the table, on the bus). <b>in</b> for enclosed spaces, cities and countries (in the car, in Bandung).',['We met at the airport.','Your keys are on the desk.','She lives in Surabaya.']],
+['Words with fixed prepositions','Many words always take the same preposition. Learn them as one unit.',['interested in · good at · afraid of · depend on · responsible for · married to','arrive in (a city or country) · arrive at (a building)']]],
+err:[['I was born at 1998.','I was born in 1998.','Years take “in”.'],['See you in Monday.','See you on Monday.','Days take “on”.'],['I arrived to Jakarta at night.','I arrived in Jakarta at night.','Arrive in a city, arrive at a place.']],
+quiz:[['gap','The meeting is ___ 9:30.',['at'],'Clock times: at.'],
+['gap','My birthday is ___ 14 May.',['on'],'Dates: on.'],
+['mc','She’s very good ___ maths.',['in','at','on'],1,'Fixed phrase: good at.'],
+['mc','We met ___ the airport.',['at','in','on'],0,'A point or meeting place: at.'],
+['gap','It depends ___ the weather.',['on'],'Fixed phrase: depend on.'],
+['mc','I’m interested ___ learning Korean.',['in','on','about'],0,'Fixed phrase: interested in.']]},
+
+{id:'g9',lvl:'A2',t:'Agreement, pronouns and possessives',why:'Indonesian “dia” means both he and she, and verbs don’t change with the subject. English checks both.',
+rules:[
+['Subject–verb agreement','Singular subjects take singular verbs. <b>Everyone, everybody, each, every</b> and <b>the number of</b> are singular. <b>A number of</b> and <b>people</b> are plural.',['Everyone has a phone.','The number of cars is increasing.','A number of students are absent.']],
+['He or she?','Choose <b>he / him / his</b> for a man and <b>she / her / hers</b> for a woman. Use <b>it</b> for things and <b>they</b> for plurals or a person whose gender you don’t know.',['My sister is a nurse. She works at night.','Someone left their bag here.']],
+['Possessives','<b>my, your, his, her, its, our, their</b> go before a noun. <b>mine, yours, his, hers, ours, theirs</b> replace the noun. Use <b>’s</b> for people and organisations.',['This is my bag. That one is yours.','my brother’s car · the company’s profit']],
+['its or it’s?','<b>its</b> = belonging to it. <b>it’s</b> = it is or it has.',['The dog hurt its leg.','It’s been a long day.']]],
+err:[['My sister is a nurse. He works at night.','My sister is a nurse. She works at night.','Choose the pronoun by gender.'],['Everyone have a phone.','Everyone has a phone.','“Everyone” is singular.'],['The company increased it’s profits.','The company increased its profits.','“its” is the possessive.']],
+quiz:[['mc','Each student ___ a laptop.',['have','has'],1,'“Each” is singular.'],
+['mc','My mother called. ___ wants us to visit.',['He','She','It'],1,'Mother → she.'],
+['mc','The dog hurt ___ leg.',['it’s','its','it'],1,'Possessive: its.'],
+['gap','This isn’t my bag. Is it ___? (you)',['yours'],'A possessive pronoun replaces “your bag”.'],
+['mc','___ of the students has a question.',['All','One','Many'],1,'“One of” takes a singular verb: has.'],
+['mc','The number of cars ___ increasing.',['is','are'],0,'“The number of” is singular.']]},
+
+{id:'g10',lvl:'B1',t:'Present perfect or past simple?',why:'This is the tense learners find hardest, because Indonesian has nothing like it. It links the past to now.',
+rules:[
+['have / has + past participle','Use the <b>present perfect</b> when the past connects to now: life experience (<b>ever, never</b>), recent news with a result (<b>just, already, yet</b>), and unfinished time (<b>today, this week, so far</b>).',['I have been to Bali three times.','She has just finished the report.','Have you finished yet?']],
+['for and since','For duration up to now, use the present perfect with <b>for</b> + a period or <b>since</b> + a starting point.',['I have lived here for five years.','We have known each other since 2015.']],
+['Past simple with finished time','If you say or imply <b>when</b> it happened (yesterday, in 2020, last week, two days ago), use the <b>past simple</b>.',['I saw him yesterday.','They bought the house in 2015.']]],
+tbl:[['','Form','Example'],['Positive','have / has + past participle','She has visited Japan.'],['Negative','haven’t / hasn’t + past participle','I haven’t finished yet.'],['Question','Have / Has + subject + past participle','Have you ever tried durian?']],
+err:[['I have seen him yesterday.','I saw him yesterday.','A finished time needs the past simple.'],['I live here since 2018.','I have lived here since 2018.','Duration up to now: present perfect.'],['Did you ever try durian?','Have you ever tried durian?','Life experience: present perfect.']],
+quiz:[['mc','I ___ to Bali three times.',['went','have been','have gone'],1,'Life experience; “have gone” means you are still there.'],
+['gap','She has worked here ___ five years.',['for'],'A period of time: for.'],
+['mc','They ___ the house in 2015.',['have bought','bought'],1,'A finished time: past simple.'],
+['gap','Have you finished your report ___?',['yet'],'“Yet” goes at the end of questions and negatives.'],
+['mc','We have known each other ___ we were children.',['for','since','from'],1,'A starting point: since.'],
+['mc','Which is correct?',['I have just finished.','I just have finished.','I have finished just.'],0,'“Just” goes between “have” and the participle.']]},
+
+{id:'g11',lvl:'B1',t:'Modal verbs',why:'Modals make you sound polite and precise: they show ability, obligation, advice and how sure you are.',
+rules:[
+['Form','A modal is followed by the <b>base verb</b>: no “to”, no -s, no -ed.',['She can speak French.','You should see a doctor.']],
+['Obligation','<b>must</b> = the speaker’s strong opinion or a written rule. <b>have to</b> = a rule from outside. <b>don’t have to</b> = not necessary. <b>mustn’t</b> = not allowed.',['You must wear a helmet.','I have to start work at 8.','It’s free, so you don’t have to pay.','You mustn’t smoke here.']],
+['Advice and possibility','<b>should / ought to</b> for advice. <b>may / might / could</b> for possibility.',['You should get more sleep.','It might rain later.']],
+['How sure are you?','<b>must</b> = I’m sure it’s true. <b>can’t</b> = I’m sure it’s not true. <b>might / could</b> = maybe.',['He’s been working for 12 hours. He must be tired.','That can’t be Ani. She’s in Bali.']]],
+err:[['She can speaks French.','She can speak French.','No -s after a modal.'],['You must to wear a helmet.','You must wear a helmet.','No “to” after “must”.'],['You mustn’t come if you’re busy.','You don’t have to come if you’re busy.','Mustn’t = forbidden. Don’t have to = not necessary.']],
+quiz:[['mc','It’s free, so you ___ pay.',['mustn’t','don’t have to','can’t'],1,'Not necessary: don’t have to.'],
+['mc','He has been working for 12 hours. He ___ be tired.',['must','can’t','should'],0,'You are sure it is true.'],
+['mc','You ___ see a doctor about that cough.',['should','must to','would'],0,'Advice: should.'],
+['gap','That ___ be Ani. She’s in Bali this week. (you are sure it is not)',['can\'t','cannot'],'Sure it is not true: can’t.'],
+['mc','I ___ swim when I was five.',['can','could','am able'],1,'Past ability: could.'],
+['mc','Take an umbrella. It ___ rain later.',['might','must','should to'],0,'Possibility: might.']]},
+
+{id:'g12',lvl:'B1',t:'Comparing things',why:'Comparisons are everywhere: in conversation, in reviews and in describing charts.',
+rules:[
+['Short and long adjectives','One-syllable adjectives (and two-syllable ones ending in -y) add <b>-er / -est</b>. Longer adjectives use <b>more / most</b>. Irregular: good → better → best, bad → worse → worst, far → further → furthest.',['cheap → cheaper → the cheapest','big → bigger · easy → easier','expensive → more expensive → the most expensive']],
+['than, not “from”','After a comparative, use <b>than</b>. Indonesian “dari” is not translated as “from” here.',['She is taller than me.','This route is faster than the highway.']],
+['as … as','<b>as + adjective + as</b> means equal. <b>not as … as</b> means less.',['My phone is as old as yours.','Bus travel is not as fast as the train.']],
+['How much bigger?','Make a comparative stronger with <b>much, far, a lot</b> or weaker with <b>slightly, a bit</b>. Use <b>the … the …</b> for two things that change together.',['Today is much colder than yesterday.','The more you practise, the better you get.']]],
+err:[['This phone is more cheap.','This phone is cheaper.','Short adjectives use -er.'],['She is taller from me.','She is taller than me.','Comparatives take “than”.'],['It is the most best restaurant.','It is the best restaurant.','Never use “most” with “best”.']],
+quiz:[['gap','Jakarta is ___ (big) than Bandung.',['bigger'],'Short adjective: double the g, add -er.'],
+['mc','This is ___ book I have ever read.',['the more interesting','the most interesting','most interesting'],1,'Superlative of a long adjective.'],
+['mc','Today is ___ colder than yesterday.',['much','very','more'],0,'“Much” makes a comparative stronger; “very” cannot.'],
+['gap','My English is not as good ___ my brother’s.',['as'],'not as … as.'],
+['mc','Her second exam was ___ than the first.',['worse','worst','more bad'],0,'Irregular: bad → worse.'],
+['mc','The more you practise, ___ you get.',['the better','better','the best'],0,'The + comparative, the + comparative.']]},
+
+{id:'g13',lvl:'B1',t:'Adjectives, adverbs and word order',why:'Using an adjective where English needs an adverb is a small error that appears again and again.',
+rules:[
+['Adjective or adverb?','Adjectives describe nouns. Adverbs describe verbs and often end in <b>-ly</b>. <b>good</b> is an adjective; <b>well</b> is the adverb. After <b>be, look, feel, seem, sound, taste</b>, use an adjective.',['She is a careful driver. She drives carefully.','He speaks English well.','You look happy.']],
+['-ed or -ing?','<b>-ed</b> adjectives describe how a person feels. <b>-ing</b> adjectives describe the thing that causes the feeling.',['I was bored. The lecture was boring.','She is interested in history. History is interesting.']],
+['enough and too','<b>enough</b> goes after an adjective but before a noun. <b>too</b> goes before an adjective and means “more than is good”.',['The room isn’t big enough.','We don’t have enough chairs.','It’s too hot to work outside.']],
+['Order of adjectives','When you use several, the usual order is <b>opinion → size → age → shape → colour → origin → material → purpose</b>.',['a beautiful old wooden table','a small black leather bag']]],
+err:[['She speaks English very good.','She speaks English very well.','“Well” is the adverb.'],['I am very boring in this class.','I am very bored in this class.','-ed describes how you feel.'],['It’s not enough big.','It’s not big enough.','“Enough” goes after the adjective.']],
+quiz:[['mc','He drives very ___.',['careful','carefully'],1,'Describes the verb: adverb.'],
+['mc','The film was so ___ that I fell asleep.',['bored','boring'],1,'The film causes the feeling: -ing.'],
+['mc','You look ___ today.',['happy','happily'],0,'After “look”, use an adjective.'],
+['gap','Is the room big ___ for ten people?',['enough'],'“Enough” goes after the adjective.'],
+['mc','Choose the natural order.',['a red beautiful dress','a beautiful red dress','a dress beautiful red'],1,'Opinion before colour.'],
+['mc','I ___ check my email in the morning.',['usually','am usually','usually am'],0,'Frequency adverbs go before the main verb.']]},
+
+{id:'g14',lvl:'B1',t:'Gerunds and infinitives',why:'After some verbs English needs -ing, after others “to + verb”. There is no logic you can guess, so learn the common ones.',
+rules:[
+['Verb + -ing','<b>enjoy, avoid, finish, mind, suggest, consider, keep, practise, miss, admit, deny</b> are followed by -ing.',['I enjoy reading novels.','Would you mind opening the window?']],
+['Verb + to + verb','<b>want, decide, plan, hope, agree, refuse, need, manage, promise, expect, offer</b> are followed by to + verb.',['She decided to study abroad.','We hope to finish by Friday.']],
+['After prepositions','After a preposition, always use <b>-ing</b>. Watch out for “to” as a preposition: <b>look forward to, be used to, object to</b>.',['She’s good at solving problems.','I look forward to seeing you.']],
+['Meaning changes','<b>stop doing</b> = quit; <b>stop to do</b> = pause in order to do. <b>remember doing</b> = a memory; <b>remember to do</b> = not forget a task.',['He stopped smoking. He stopped to buy water.','Remember to lock the door.']]],
+err:[['I enjoy to read novels.','I enjoy reading novels.','“Enjoy” takes -ing.'],['She decided going abroad.','She decided to go abroad.','“Decide” takes to + verb.'],['I look forward to see you.','I look forward to seeing you.','“To” here is a preposition, so -ing follows.']],
+quiz:[['mc','Would you mind ___ the window?',['to open','opening','open'],1,'“Mind” takes -ing.'],
+['gap','We hope ___ (finish) the project by Friday.',['to finish'],'“Hope” takes to + verb.'],
+['mc','He stopped ___ when he became a father.',['smoking','to smoke'],0,'He quit: stop + -ing.'],
+['mc','Don’t forget ___ the lights when you leave.',['turning off','to turn off'],1,'A task to remember: to + verb.'],
+['gap','She’s good at ___ (solve) problems.',['solving'],'After a preposition: -ing.'],
+['mc','___ a new language takes time.',['Learn','Learning','To learning'],1,'An -ing form can be the subject.']]},
+
+{id:'g15',lvl:'B2',t:'Conditionals',why:'Conditionals let you talk about real possibilities, imagined situations and regrets.',
+rules:[
+['Zero and first conditional','<b>Zero</b>: if + present, present, for facts. <b>First</b>: if + present, will + verb, for real future possibilities. Never use “will” after “if”.',['If you heat ice, it melts.','If it rains tomorrow, we will stay home.']],
+['Second conditional','If + past simple, <b>would</b> + verb, for imagined or unlikely present and future situations. “If I were you” gives advice.',['If I had more time, I would learn the guitar.','If I were you, I would apply.']],
+['Third conditional','If + had + past participle, <b>would have</b> + past participle, for imagined past situations and regrets.',['If I had studied harder, I would have passed.']],
+['unless and mixed conditionals','<b>unless</b> = if not. A <b>mixed</b> conditional links a past cause to a present result.',['We’ll miss the train unless we hurry.','If I hadn’t stayed up late, I wouldn’t be so tired now.']]],
+tbl:[['Type','If clause','Result clause'],['Zero','if + present','present'],['First','if + present','will + verb'],['Second','if + past','would + verb'],['Third','if + had + past participle','would have + past participle']],
+err:[['If it will rain, we will stay home.','If it rains, we will stay home.','No “will” in the if clause.'],['If I would have money, I would buy a car.','If I had money, I would buy a car.','Second conditional: if + past.'],['If I studied harder, I would have passed.','If I had studied harder, I would have passed.','Third conditional: if + had + past participle.']],
+quiz:[['mc','If you heat ice, it ___.',['melts','will melted','would melt'],0,'A fact: zero conditional.'],
+['gap','If I ___ (be) you, I would apply for the job.',['were','was'],'Second conditional; “were” is the classic form.'],
+['mc','If she ___ earlier, she wouldn’t have missed the bus.',['left','had left','would leave'],1,'Third conditional.'],
+['mc','We will miss the train ___ we hurry.',['if','unless','when'],1,'Unless = if not.'],
+['gap','If I had more time, I ___ (learn) to play the guitar.',['would learn','\'d learn'],'Second conditional: would + verb.'],
+['mc','If I hadn’t stayed up so late, I ___ so tired now.',['wouldn’t be','won’t be','wouldn’t have been'],0,'Mixed: past cause, present result.']]},
+
+{id:'g16',lvl:'B2',t:'The passive voice',why:'The passive is essential in formal, academic and news English, where the action matters more than who did it.',
+rules:[
+['Form','<b>be + past participle</b>. The tense is carried by “be”.',['Rice is grown in many parts of Asia.','The bridge was built in 1990.','The results will be announced next week.']],
+['When to use it','Use the passive when the doer is unknown, unimportant or obvious, or in formal writing. Add <b>by</b> + doer only when it matters.',['My phone was stolen.','The novel was written by Pramoedya Ananta Toer.']],
+['Reporting with the passive','Formal English often uses <b>It is said / believed / expected that…</b>',['It is expected that the new airport will open next year.']],
+['Verbs that cannot be passive','Verbs with no object, like <b>happen, occur, arrive, die, rise, fall</b>, have no passive form.',['The accident happened at night.','Prices rose sharply.']]],
+tbl:[['Tense','Passive form','Example'],['Present simple','is / are + pp','It is made in Japan.'],['Present continuous','is / are being + pp','The road is being repaired.'],['Past simple','was / were + pp','It was built in 1990.'],['Present perfect','has / have been + pp','The rules have been changed.'],['Future','will be + pp','It will be announced soon.']],
+err:[['The bridge was build in 1990.','The bridge was built in 1990.','Use the past participle.'],['The accident was happened at night.','The accident happened at night.','“Happen” has no passive.'],['English is speak in many countries.','English is spoken in many countries.','be + past participle.']],
+quiz:[['gap','Rice ___ (grow) in many parts of Asia.',['is grown'],'Present simple passive.'],
+['mc','The results ___ next week.',['will announce','will be announced','are announce'],1,'Future passive.'],
+['gap','My phone ___ (steal) yesterday.',['was stolen'],'Past simple passive.'],
+['mc','The road ___ at the moment, so take another route.',['is repaired','is being repaired','repairs'],1,'Present continuous passive.'],
+['mc','Which sentence is correct?',['The problem was occurred last week.','The problem occurred last week.'],1,'“Occur” has no passive.'],
+['mc','It ___ that the new airport will open next year.',['is expected','expects','is expecting'],0,'Impersonal passive.']]},
+
+{id:'g17',lvl:'B2',t:'Relative clauses',why:'Relative clauses let you join ideas into one smooth sentence instead of many short ones.',
+rules:[
+['Which pronoun?','<b>who</b> for people, <b>which</b> for things, <b>that</b> for people or things in defining clauses, <b>whose</b> for possession, <b>where</b> for places, <b>when</b> for times.',['The woman who lives next door is a doctor.','The student whose phone was stolen went to the police.','That’s the café where we met.']],
+['Defining clauses','They give information you <b>need</b> to know which one. No commas. You can drop the pronoun when it is the object.',['The book (that) I bought is great.']],
+['Non-defining clauses','They add <b>extra</b> information. Use commas, and never use “that”.',['Jakarta, which is the capital, has over ten million people.','My father, who is 60, still works.']],
+['Don’t repeat the pronoun','The relative pronoun replaces the subject or object, so don’t add “it”, “him” or “them”.',['This is the book that I told you about.']]],
+err:[['The woman which lives next door is a doctor.','The woman who lives next door is a doctor.','People: who.'],['This is the book that I told you about it.','This is the book that I told you about.','Don’t repeat the object.'],['My father, that is 60, still works.','My father, who is 60, still works.','No “that” after a comma.']],
+quiz:[['mc','That’s the restaurant ___ we had our first date.',['which','where','who'],1,'A place: where.'],
+['mc','The student ___ phone was stolen went to the police.',['who','whose','which'],1,'Possession: whose.'],
+['mc','Jakarta, ___ is the capital, has over ten million people.',['that','which','where'],1,'Non-defining clause about a thing: which.'],
+['gap','The people ___ work here are very friendly.',['who','that'],'People in a defining clause: who or that.'],
+['mc','Which sentence is correct?',['The film I watched last night was great.','The film I watched it last night was great.'],0,'Don’t repeat the object.'],
+['mc','Do you remember the day ___ we met?',['when','which','where'],0,'A time: when.']]},
+
+{id:'g18',lvl:'B2',t:'Reported speech',why:'You report what people said all the time, in emails, meetings and stories.',
+rules:[
+['Backshift','After a past reporting verb (said, told), tenses usually move one step back.',['“I am busy.” → He said (that) he was busy.','“I will help.” → She said she would help.']],
+['say or tell?','<b>tell</b> needs a person: tell someone something. <b>say</b> doesn’t: say something (to someone).',['She told me she was tired.','She said she was tired.']],
+['Reported questions','Use <b>if / whether</b> for yes / no questions, keep the question word for others, and use <b>statement order</b> with no do / did.',['“Do you live here?” → He asked if I lived there.','“Where is the station?” → She asked where the station was.']],
+['Reporting verbs','<b>ask / tell / advise someone to do</b>; <b>suggest doing</b>; <b>promise to do</b>; <b>deny doing</b>; <b>apologise for doing</b>.',['She advised me to rest.','He suggested taking a taxi.']]],
+tbl:[['Direct speech','Reported speech'],['present simple','past simple'],['present continuous','past continuous'],['past simple / present perfect','past perfect'],['will / can','would / could'],['today / tomorrow','that day / the next day'],['here / this','there / that']],
+err:[['She said me that she was tired.','She told me that she was tired.','“Say” has no person after it.'],['He asked me where did I live.','He asked me where I lived.','Statement order, no “did”.'],['They told that they would come.','They said that they would come.','“Tell” needs a person.']],
+quiz:[['mc','“I am busy,” he said. → He said that he ___ busy.',['is','was','has been'],1,'Backshift: present → past.'],
+['mc','She ___ me to call her back.',['said','told','asked to'],1,'tell + person + to + verb.'],
+['gap','“Will you help me?” → She asked if I ___ help her.',['would'],'will → would.'],
+['mc','He asked me ___.',['where was the station','where the station was','where is the station'],1,'Statement order.'],
+['mc','“Let’s take a taxi.” → She suggested ___ a taxi.',['to take','taking','take'],1,'suggest + -ing.'],
+['gap','“I can’t swim.” → He said he ___ swim.',['couldn\'t','could not'],'can → could.']]},
+
+{id:'g19',lvl:'B2',t:'Linking ideas',why:'Linking words turn a list of sentences into clear, connected English. Each one has its own grammar.',
+rules:[
+['Contrast','<b>but</b> joins two clauses. <b>although / even though</b> + clause. <b>despite / in spite of</b> + noun or -ing. <b>However</b> starts a new sentence and takes a comma. <b>while / whereas</b> compare two different facts.',['Although it was raining, we went out.','Despite the rain, we went out.','It was raining. However, we went out.']],
+['Reason and result','<b>because</b> + clause; <b>because of / due to</b> + noun. <b>so</b> + clause; <b>therefore / as a result</b> start a new sentence.',['The flight was delayed because of the storm.','It was late, so we took a taxi.']],
+['Purpose','<b>to / in order to</b> + verb. <b>so that</b> + clause (often with can / could / would).',['I saved money to buy a laptop.','I left early so that I could catch the train.']],
+['Addition','<b>and, also</b> (before the main verb), <b>in addition, moreover, furthermore</b> (formal, at the start).',['The hotel is cheap. It is also close to the beach.']]],
+err:[['Although it was raining, but we went out.','Although it was raining, we went out.','Use one contrast word, not two.'],['Despite it was expensive, I bought it.','Although it was expensive, I bought it.','“Despite” needs a noun, not a clause.'],['I stayed home because of I was sick.','I stayed home because I was sick.','“Because” + clause.']],
+quiz:[['mc','___ the traffic, we arrived on time.',['Although','Despite','However'],1,'“Despite” + noun.'],
+['mc','The course was hard. ___, I passed.',['However','Although','Despite'],0,'New sentence: However + comma.'],
+['gap','The flight was delayed ___ the storm. (two words)',['because of','due to'],'Reason + noun.'],
+['mc','I saved money ___ buy a laptop.',['for','to','so that'],1,'Purpose + verb: to.'],
+['mc','Choose the correct punctuation.',['It was late, however we continued.','It was late. However, we continued.'],1,'“However” starts a new sentence.'],
+['mc','She is quiet, ___ her brother is very talkative.',['whereas','despite','so'],0,'Comparing two different facts.']]},
+
+{id:'g20',lvl:'B2',t:'Narrative tenses and perfect continuous',why:'To tell a story well, you need to show which past event happened first and how long things lasted.',
+rules:[
+['Past perfect','<b>had + past participle</b> shows an action that happened <b>before</b> another past action.',['When we arrived, the film had already started.','I realised I had left my keys at home.']],
+['Past perfect continuous','<b>had been + -ing</b> shows how long something continued before a past moment.',['She was tired because she had been working all day.']],
+['Present perfect continuous','<b>have / has been + -ing</b> shows duration up to now, or a recent activity with a visible result.',['I have been waiting for two hours.','Your eyes are red. Have you been crying?']],
+['Not with state verbs','State verbs like know, own, believe use the simple form.',['I have known her for years. (not “have been knowing”)']]],
+err:[['When we got there, the shop already closed.','When we got there, the shop had already closed.','The earlier action: past perfect.'],['I am waiting for two hours.','I have been waiting for two hours.','Duration up to now: present perfect continuous.'],['I have been knowing her for years.','I have known her for years.','“Know” is a state verb.']],
+quiz:[['mc','By the time the police arrived, the thief ___.',['escaped','had escaped','has escaped'],1,'The earlier past action.'],
+['gap','She was tired because she ___ (work) all day. (past perfect continuous)',['had been working'],'Duration before a past moment.'],
+['mc','Your eyes are red. ___ you been crying?',['Have','Had','Are'],0,'A recent activity with a visible result.'],
+['mc','I realised I ___ my keys at home.',['left','had left','have left'],1,'It happened before “realised”.'],
+['gap','How long ___ you been learning English?',['have'],'Present perfect continuous question.'],
+['mc','They ___ married for ten years when they moved to Bali.',['have been','had been','were being'],1,'Duration before a past moment: past perfect.']]}
+];
+
+const PRON=[
+{id:'p1',lvl:'A2',t:'The TH sounds: think and this',why:'Indonesian has no TH, so it often becomes /t/, /d/ or /s/. “Three” turns into “tree”.',
+rules:[['Voiceless /θ/','Put the tip of your tongue lightly between your teeth and blow air out. No voice. Feel the air on your hand.',['think · three · both · month · health']],
+['Voiced /ð/','Same tongue position, but switch your voice on: you should feel a buzz in your throat.',['this · they · mother · weather · breathe']],
+['Practise slowly','Hold the sound for a second before the vowel: thhh-ink. Speed comes later; position comes first.',[]]],
+pairs:[['three','tree'],['thin','tin'],['think','sink'],['thick','sick'],['they','day'],['then','den'],['though','dough'],['mouth','mouse']],
+shadow:['I think these three things are worth it.','The weather this month is better than last month.','They thanked their mother for everything.'],
+quiz:[['mc','Which word starts with the voiced /ð/?',['think','this','thank'],1,'“This” has voice; “think” and “thank” do not.'],
+['mc','Which word has /θ/?',['mother','both','there'],1,'“Both” ends with voiceless /θ/.'],
+['mc','Which word does NOT have a TH sound?',['Thomas','Thursday','throw'],0,'“Thomas” is pronounced with /t/.'],
+['mc','Where is your tongue for TH?',['behind your bottom teeth','lightly between your teeth','touching the roof of your mouth'],1,'The tongue tip shows between the teeth.']]},
+{id:'p2',lvl:'A2',t:'V, F and W',why:'Many Indonesian speakers say /f/ or /p/ for /v/, so “very” sounds like “ferry”.',
+rules:[['/v/ and /f/','Touch your <b>top teeth to your bottom lip</b>. Blow air for /f/. Add your voice for /v/: your lip should vibrate.',['fan / van · fine / vine · safe / save']],
+['/w/','Round your lips like a small circle, then open them. <b>Teeth do not touch</b> the lip.',['wet · west · window · we']],
+['Final /v/','Keep the voice at the end of words like “have”, “live” and “five”. Don’t turn it into /f/.',['I have five.','I live here.']]],
+pairs:[['very','ferry'],['van','fan'],['vine','wine'],['vest','west'],['leave','leaf'],['save','safe'],['view','few'],['vet','wet']],
+shadow:['Victor visited a very wet village on Wednesday.','We have five fresh vegetables every week.','I love having a view of the river.'],
+quiz:[['mc','In “very”, your top teeth touch…',['your tongue','your bottom lip','nothing'],1,'/v/ is made with the top teeth on the bottom lip.'],
+['mc','Which word ends with /v/?',['leaf','leave','left'],1,'“Leave” ends with voiced /v/.'],
+['mc','Which is a V–W minimal pair?',['vest / west','vest / best','vest / rest'],0,'They differ only in /v/ and /w/.'],
+['mc','For /w/, your lips are…',['rounded','pressed together','touching your teeth'],0,'Round lips, no teeth.']]},
+{id:'p3',lvl:'A2',t:'S, Z and SH',why:'/z/ and /ʃ/ often become /s/, so “rise” sounds like “rice” and “ship” like “sip”.',
+rules:[['/s/ and /z/','Same mouth position. /s/ is a hiss with no voice; /z/ is a buzz with voice, like a bee.',['sue / zoo · rice / rise · bus / buzz']],
+['/ʃ/ (sh)','Pull your tongue slightly back, push your lips forward and round them.',['ship · sure · sugar · nation · machine']],
+['Hidden /z/','Many words spelled with “s” are pronounced /z/: <b>is, has, was, rose, music, easy</b>, and the plural in “dogs” or “phones”.',['His music is easy to listen to.']]],
+pairs:[['sip','ship'],['sea','she'],['save','shave'],['seat','sheet'],['rice','rise'],['bus','buzz'],['peace','peas'],['sue','zoo']],
+shadow:['She sells fresh fish at the shop.','His music is easy to listen to.','Sugar is sweet, but salt is not.'],
+quiz:[['mc','Which word ends with /z/?',['rice','rise','price'],1,'“Rise” ends with a voiced /z/.'],
+['mc','Which word starts with /ʃ/?',['sugar','salt','city'],0,'“Sugar” starts with /ʃ/.'],
+['mc','In “dogs”, the final s sounds like…',['/s/','/z/','/ɪz/'],1,'After a voiced sound, -s is /z/.'],
+['mc','For /ʃ/, your lips are…',['spread in a smile','pushed forward and rounded','closed'],1,'Round and push the lips forward.']]},
+{id:'p4',lvl:'A2',t:'Long and short vowels: sheep and ship',why:'Indonesian has one “i” and one “u”. English has two of each, and they change the meaning.',
+rules:[['/iː/ and /ɪ/','<b>/iː/</b> is long and tense, with spread lips, like a smile (sheep, eat). <b>/ɪ/</b> is short and relaxed, mouth slightly more open (ship, it).',['leave / live · seat / sit · feel / fill']],
+['/uː/ and /ʊ/','<b>/uː/</b> is long with tightly rounded lips (food, pool). <b>/ʊ/</b> is short and relaxed (good, full).',['pool / pull · fool / full · Luke / look']],
+['Length and tension','Exaggerate at first: make the long vowel really long and the short one really short.',[]]],
+pairs:[['sheep','ship'],['leave','live'],['seat','sit'],['feel','fill'],['eat','it'],['pool','pull'],['fool','full'],['Luke','look']],
+shadow:['Please sit in this seat.','Did he leave, or does he live here?','Look at the good food on the table.'],
+quiz:[['mc','Which word has the long /iː/?',['bit','beat','big'],1,'“Beat” has the long vowel.'],
+['mc','Which word has the short /ʊ/?',['food','good','moon'],1,'“Good” has short /ʊ/.'],
+['mc','“Live” (the verb) rhymes with…',['give','five','leave'],0,'Short /ɪ/, like “give”.'],
+['mc','For /iː/, your lips are…',['spread, like a smile','rounded','relaxed and open'],0,'Spread lips, tense tongue.']]},
+{id:'p5',lvl:'B1',t:'The vowels in cat, bed, cup and bird',why:'/æ/, /ʌ/ and /ɜː/ have no Indonesian equivalent, so “bad” and “bed” or “walk” and “work” can sound the same.',
+rules:[['/æ/ and /e/','For <b>/æ/</b> open your mouth wide and drop your jaw (cat, bad, man). <b>/e/</b> is less open (bed, men).',['bad / bed · man / men · sad / said']],
+['/ʌ/','A short, relaxed sound from the centre of the mouth (cup, bus, love, money). Not an Indonesian “a”.',['cat / cut · bag / bug · ran / run']],
+['/ɜː/','A long central sound with relaxed lips (bird, work, learn, first). In British English you don’t pronounce the “r”.',['walk / work · ward / word']]],
+pairs:[['bad','bed'],['man','men'],['sad','said'],['cat','cut'],['bag','bug'],['ran','run'],['walk','work'],['ward','word']],
+shadow:['The man had a bad cup of coffee.','I learned a lot at work this Thursday.','My brother loves fun and money.'],
+quiz:[['mc','Which word has the same vowel as “cup”?',['cap','love','cop'],1,'“Love” has /ʌ/.'],
+['mc','Which word has /ɜː/?',['work','walk','wake'],0,'“Work” has /ɜː/; “walk” has /ɔː/.'],
+['mc','“Said” sounds like…',['sad','sed','side'],1,'“Said” is pronounced /sed/.'],
+['mc','For /æ/, your mouth is…',['almost closed','wide open, jaw down','rounded'],1,'Drop the jaw.']]},
+{id:'p6',lvl:'B1',t:'Endings: -ed and -s',why:'Indonesian words rarely end in consonant clusters, so English endings are easy to drop. Then the listener loses the tense or the plural.',
+rules:[['-ed has three sounds','<b>/ɪd/</b> after t or d (needed, wanted). <b>/t/</b> after voiceless sounds like p, k, f, s, sh, ch (watched, stopped). <b>/d/</b> after other voiced sounds (played, called).',['wanted /ɪd/ · worked /t/ · lived /d/']],
+['-s has three sounds','<b>/ɪz/</b> after s, z, sh, ch, j (watches, buses). <b>/s/</b> after voiceless p, t, k, f (books, stops). <b>/z/</b> after other voiced sounds (phones, plays).',['boxes /ɪz/ · cats /s/ · dogs /z/']],
+['Don’t add a vowel','“Worked” is one syllable: /wɜːkt/, not “wor-ked”.',['She walked to work and finished at six.']]],
+tbl:[['Ending','After…','Examples'],['-ed /ɪd/','t, d','needed, started'],['-ed /t/','p, k, f, s, sh, ch','stopped, watched'],['-ed /d/','other voiced sounds','played, lived'],['-s /ɪz/','s, z, sh, ch, j','buses, watches'],['-s /s/','p, t, k, f','books, stops'],['-s /z/','other voiced sounds','phones, days']],
+shadow:['She walked to work and finished at six.','He watches films and plays games at weekends.','They needed more chairs, so we borrowed some.'],
+quiz:[['mc','How is -ed pronounced in “watched”?',['/t/','/d/','/ɪd/'],0,'After “ch” (voiceless): /t/.'],
+['mc','How is -ed pronounced in “needed”?',['/t/','/d/','/ɪd/'],2,'After “d”: /ɪd/, an extra syllable.'],
+['mc','How is -ed pronounced in “played”?',['/t/','/d/','/ɪd/'],1,'After a vowel (voiced): /d/.'],
+['mc','How is -s pronounced in “watches”?',['/s/','/z/','/ɪz/'],2,'After “ch”: /ɪz/.'],
+['mc','How is -s pronounced in “books”?',['/s/','/z/','/ɪz/'],0,'After “k” (voiceless): /s/.'],
+['mc','How is -s pronounced in “phones”?',['/s/','/z/','/ɪz/'],1,'After “n” (voiced): /z/.']]},
+{id:'p7',lvl:'B1',t:'Word stress',why:'Wrong stress confuses listeners more than a wrong sound. Indonesian stresses syllables more evenly, so English stress needs practice.',
+rules:[['One strong syllable','Every English word has one stressed syllable: louder, longer and higher. The other syllables get weaker, often /ə/.',['BANana · comPUter · INternet']],
+['Common patterns','Most two-syllable <b>nouns and adjectives</b> stress the first syllable (TAble, HAPpy). Many two-syllable <b>verbs</b> stress the second (deCIDE, beGIN). Some words change: a REcord / to reCORD.',['PREsent (noun) · preSENT (verb)']],
+['Suffixes that move stress','Stress falls on the syllable <b>before</b> -tion, -sion, -ic, -ity and -graphy.',['inforMAtion · ecoNOMic · uniVERsity · phoTOgraphy']]],
+shadow:['I need some information about the university.','Can you take a photograph of the photographer?','The economy is comfortable this year.'],
+quiz:[['mc','Where is the stress in “photograph”?',['PHO-to-graph','pho-TO-graph','pho-to-GRAPH'],0,'First syllable.'],
+['mc','Where is the stress in “photography”?',['PHO-to-gra-phy','pho-TO-gra-phy','pho-to-GRA-phy'],1,'The syllable before -graphy.'],
+['mc','“a new world record” (noun)',['RE-cord','re-CORD'],0,'Nouns: first syllable.'],
+['mc','“Please record the meeting.” (verb)',['RE-cord','re-CORD'],1,'Verbs: second syllable.'],
+['mc','Where is the stress in “information”?',['IN-for-ma-tion','in-for-MA-tion','in-FOR-ma-tion'],1,'The syllable before -tion.'],
+['mc','Where is the stress in “comfortable”?',['COM-for-ta-ble','com-FOR-ta-ble','com-for-TA-ble'],0,'Said as three syllables: COMF-ta-ble.']]},
+{id:'p8',lvl:'B2',t:'Sentence stress, weak forms and linking',why:'Natural English has a rhythm: important words are strong, small words are weak and words join together.',
+rules:[['Content words are strong','Stress the words that carry meaning: <b>nouns, main verbs, adjectives, adverbs, negatives</b>.',['I WANT to GO to the SHOP.']],
+['Function words are weak','Small words usually use the weak vowel /ə/ (schwa): <b>to</b> /tə/, <b>for</b> /fə/, <b>can</b> /kən/, <b>and</b> /ən/, <b>of</b> /əv/, <b>was</b> /wəz/.',['a cup of tea → a CUP ə TEA','I can swim → I kən SWIM']],
+['Linking','A final consonant joins the next vowel: “turn it off” sounds like “tur-ni-toff”.',['pick it up · an apple · not at all']]],
+shadow:['I want to go to the shop for a cup of tea.','Can you pick it up at eight?','It was a lot of fun, not at all boring.'],
+quiz:[['mc','Which words are usually stressed?',['nouns, main verbs and adjectives','articles and prepositions','pronouns only'],0,'Content words carry the stress.'],
+['mc','In “I can swim”, “can” is usually…',['/kæn/, strong','/kən/, weak'],1,'Positive “can” is weak; “can’t” is strong.'],
+['mc','The most common vowel sound in English is…',['/ə/, the schwa','/iː/','/æ/'],0,'The schwa appears in most weak syllables.'],
+['mc','In “a cup of tea”, “of” sounds like…',['/ɒf/','/əv/ or just /ə/'],1,'Weak form.']]},
+{id:'p9',lvl:'B2',t:'Intonation',why:'Intonation shows whether you are asking, telling, finishing or unsure. A flat voice can sound bored or rude.',
+rules:[['Falling','Statements and <b>wh- questions</b> usually fall at the end.',['I live in Bandung. ↘','Where do you work? ↘']],
+['Rising','<b>Yes / no questions</b> and checking usually rise.',['Are you ready? ↗','Sorry, at eight? ↗']],
+['Lists and tags','In a list, the voice rises on each item and falls on the last. A question tag that falls expects agreement; a rising tag is a real question.',['apples ↗, bananas ↗ and oranges ↘','It’s cold, isn’t it? ↘']]],
+shadow:['Would you like tea or coffee?','I bought apples, bananas and oranges.','You’re from Jakarta, aren’t you?'],
+quiz:[['mc','“Where do you live?” usually…',['rises at the end','falls at the end'],1,'Wh- questions fall.'],
+['mc','“Are you ready?” usually…',['rises at the end','falls at the end'],0,'Yes / no questions rise.'],
+['mc','In “apples, bananas and oranges”, the voice falls on…',['apples','bananas','oranges'],2,'The last item falls.'],
+['mc','“It’s cold, isn’t it?” with a falling tone means…',['you expect agreement','you really don’t know'],0,'A falling tag checks for agreement.']]}
+];
+
+const DECKS=[
+{id:'d1',t:'Daily life',items:[['commute','to travel regularly between home and work or school','My commute takes about an hour.'],['run errands','to go out to do small jobs, like shopping or paying bills','I ran some errands after lunch.'],['do the laundry','to wash clothes','I usually do the laundry on Sundays.'],['oversleep','to sleep longer than you planned','I overslept and missed the bus.'],['grab a bite','to eat something quickly','Let’s grab a bite before the film.'],['tidy up','to make a place neat','Please tidy up your desk before you leave.'],['unwind','to relax after work or stress','I unwind by listening to music.'],['chores','regular jobs you do at home','We share the household chores.'],['be running late','to be likely to arrive late','Sorry, I’m running late. I’ll be there in ten minutes.'],['get ready','to prepare yourself, for example by getting dressed','It takes me fifteen minutes to get ready.']]},
+{id:'d2',t:'Work and study',items:[['meet a deadline','to finish something by the agreed time','We worked late to meet the deadline.'],['colleague','a person you work with','My colleagues helped me on my first day.'],['be in charge of','to be responsible for','She is in charge of the marketing team.'],['workload','the amount of work you have to do','My workload is heavy this month.'],['apply for','to formally ask for a job, a place or a document','I applied for an internship at a ministry.'],['hand in','to give work to a teacher or manager','Please hand in your report by Friday.'],['follow up','to contact someone again about something','I’ll follow up with an email tomorrow.'],['feedback','comments on how well someone did something','My manager gave me useful feedback.'],['get promoted','to be given a higher position at work','She got promoted after two years.'],['take a day off','to not go to work for one day','I’m taking a day off on Monday.']]},
+{id:'d3',t:'Food and eating out',items:[['book a table','to reserve a table at a restaurant','I’ve booked a table for four at seven.'],['starter','a small dish before the main course','We shared a starter.'],['main course','the biggest dish of a meal','For my main course, I’ll have the fish.'],['be full','to have eaten enough','No dessert for me, thanks. I’m full.'],['split the bill','to share the cost of a meal','Shall we split the bill?'],['takeaway','food you buy at a restaurant and eat somewhere else','Let’s get a takeaway tonight.'],['spicy','having a hot, strong taste','This sambal is really spicy.'],['bland','having very little flavour','The soup was a bit bland.'],['leftovers','food that remains after a meal','I had the leftovers for lunch.'],['it’s my treat','I will pay for you','Put your wallet away. It’s my treat.']]},
+{id:'d4',t:'Travel and getting around',items:[['check in','to report your arrival at an airport or hotel','We checked in two hours before the flight.'],['boarding pass','the card that lets you get on a plane','Have your boarding pass ready.'],['delayed','later than planned','Our train was delayed by forty minutes.'],['return ticket','a ticket to go somewhere and come back','A return ticket to Yogyakarta, please.'],['rush hour','the busy time when people travel to and from work','Avoid the roads during rush hour.'],['get lost','to not know where you are','We got lost in the old town.'],['sightseeing','visiting interesting places as a tourist','We spent the day sightseeing.'],['itinerary','a plan of a journey','Our itinerary includes three cities.'],['be stuck in traffic','to be unable to move because of traffic','I was stuck in traffic for an hour.'],['pick someone up','to collect someone in a car','Can you pick me up at the station?']]},
+{id:'d5',t:'People and feelings',items:[['reliable','can be trusted to do what is expected','She is very reliable. She never misses a deadline.'],['easy-going','relaxed and not easily upset','My roommate is very easy-going.'],['stubborn','not willing to change your opinion','He’s too stubborn to say sorry.'],['generous','happy to give time, money or help','It was generous of you to help.'],['confident','sure of your own abilities','She felt confident before the interview.'],['anxious','worried and nervous','I get anxious before exams.'],['frustrated','annoyed because you cannot do or change something','I was frustrated by the slow internet.'],['grateful','thankful','I’m grateful for your support.'],['get along with','to have a friendly relationship with','I get along well with my colleagues.'],['look up to','to admire and respect someone','I’ve always looked up to my older sister.']]},
+{id:'d6',t:'Money and shopping',items:[['afford','to have enough money for something','I can’t afford a new laptop right now.'],['a bargain','something bought for less than its usual price','This jacket was a real bargain.'],['on sale','available at a lower price','These shoes are on sale this week.'],['refund','money returned to you','I asked for a refund because it was broken.'],['receipt','a paper that shows you have paid','Keep the receipt in case you need to return it.'],['budget','a plan for how to spend money','We set a monthly budget for food.'],['save up for','to keep money for a future purchase','I’m saving up for a motorbike.'],['overpriced','more expensive than it should be','Coffee at the airport is overpriced.'],['pay in instalments','to pay in several smaller amounts over time','I’m paying for my phone in instalments.'],['run out of','to have none left','We ran out of money at the end of the trip.']]},
+{id:'d7',t:'Phrasal verbs',items:[['find out','to discover information','I found out the meeting was cancelled.'],['give up','to stop trying; to quit','Don’t give up. You’re almost there.'],['look after','to take care of','Can you look after my cat this weekend?'],['look for','to try to find','I’m looking for my keys.'],['come up with','to think of an idea or plan','She came up with a great solution.'],['put off','to delay to a later time','Stop putting off your homework.'],['set up','to start or arrange something','They set up a small business.'],['turn down','to refuse an offer','He turned down the job offer.'],['carry on','to continue','Carry on with your work. I’ll be back soon.'],['figure out','to understand or solve','I can’t figure out this problem.'],['run into','to meet someone by chance','I ran into an old friend at the mall.'],['bring up','to mention a topic','She brought up an interesting point.'],['get over','to recover from something','It took weeks to get over the flu.'],['point out','to tell someone a fact they had not noticed','He pointed out a mistake in my report.'],['take up','to start a new hobby or activity','I’ve taken up running.'],['work out','to exercise; or to find the answer','I work out three times a week.']]},
+{id:'d8',t:'Collocations',items:[['make a decision','to decide','We need to make a decision by Friday.'],['make a mistake','to do something wrong','Everyone makes mistakes when learning.'],['make progress','to improve or move forward','You’ve made real progress this month.'],['make an effort','to try hard','Please make an effort to arrive on time.'],['do research','to study a subject in detail','She is doing research on renewable energy.'],['do your best','to try as hard as you can','Just do your best in the interview.'],['take a break','to stop working for a short time','Let’s take a ten-minute break.'],['take a risk','to do something that might fail','Starting a business means taking a risk.'],['take part in','to join an activity','I took part in a debate competition.'],['have a look','to look at something quickly','Can I have a look at your notes?'],['have an argument','to disagree angrily','They had an argument about money.'],['pay attention','to listen or watch carefully','Pay attention to the instructions.'],['catch a cold','to become ill with a cold','I caught a cold after the rain.'],['save time','to need less time','Online banking saves a lot of time.'],['keep a promise','to do what you promised','He always keeps his promises.'],['break the rules','to not follow the rules','If you break the rules, you pay a fine.']]}
+];
+
+const WLESS=[
+{id:'w1',lvl:'B1',t:'Building better sentences',why:'Good writing mixes short and long sentences. Joining ideas correctly is the first step.',
+rules:[['Three sentence types','<b>Simple</b>: one clause. <b>Compound</b>: two clauses joined by <b>and, but, so, or, yet</b> with a comma. <b>Complex</b>: a main clause plus a clause starting with <b>because, although, when, if, while, since, unless</b>.',['I was tired. (simple)','I was tired, but I finished the report. (compound)','Although I was tired, I finished the report. (complex)']],
+['Comma rule for complex sentences','If the subordinate clause comes <b>first</b>, put a comma after it. If it comes second, usually no comma.',['Because I was ill, I stayed home.','I stayed home because I was ill.']],
+['Vary the rhythm','Too many short sentences sound childish. Too many long ones are hard to follow. Mix them.',['The plan failed. Nobody had checked the budget, and the deadline was unrealistic.']]],
+quiz:[['mc','Combine: “I was tired. I finished the report.”',['I was tired, I finished the report.','Although I was tired, I finished the report.','I was tired although I finished the report.'],1,'“Although” shows the contrast and needs a comma after the first clause.'],
+['mc','Which sentence is complex?',['I like tea and she likes coffee.','When the bell rang, everyone left.','The students left.'],1,'It has a “when” clause plus a main clause.'],
+['mc','“She studied hard, ___ she failed the test.”',['so','but','because'],1,'The second idea is unexpected.'],
+['mc','Which needs a comma?',['I stayed home because I was ill.','Because I was ill I stayed home.'],1,'The “because” clause comes first.']]},
+{id:'w2',lvl:'B1',t:'Fragments, run-ons and comma splices',why:'These three errors make writing look unfinished, even when the grammar inside each clause is correct.',
+rules:[['Fragment','A group of words that is not a full sentence, often starting with <b>Because, Which, Although</b> or an -ing word.',['✗ Because the bus was late.','✓ I was late because the bus was late.']],
+['Run-on','Two sentences with <b>no punctuation</b> between them.',['✗ I love this city it is so lively.']],
+['Comma splice','Two sentences joined <b>only with a comma</b>.',['✗ It was cold, we stayed inside.']],
+['Four fixes','Use a <b>full stop</b>, a <b>semicolon</b>, a comma + <b>and / but / so</b>, or a <b>subordinating word</b>.',['It was cold. We stayed inside.','It was cold; we stayed inside.','It was cold, so we stayed inside.','Because it was cold, we stayed inside.']]],
+quiz:[['mc','Which is a fragment?',['Because the bus was late.','The bus was late.','The bus was late, so I walked.'],0,'It has no main clause.'],
+['mc','Which is a comma splice?',['It was cold, we stayed inside.','It was cold, so we stayed inside.','It was cold; we stayed inside.'],0,'Two sentences joined only by a comma.'],
+['mc','The best fix for “I love this city it is so lively.”',['I love this city, it is so lively.','I love this city because it is so lively.','I love this city it, is so lively.'],1,'A subordinating word joins the two clauses correctly.'],
+['mc','Which is correct?',['Which made me very happy.','This made me very happy.'],1,'“Which” cannot start a sentence here; “This” can.']]},
+{id:'w3',lvl:'B1',t:'Paragraphs that work',why:'A clear paragraph has one main idea that the reader can find in the first sentence.',
+rules:[['Topic sentence','The first sentence states the main idea of the paragraph.',['Cycling to work has several clear benefits.']],
+['Support','The next sentences explain, give reasons and add <b>specific examples</b>, numbers or experiences.',['First, it saves money on fuel and parking. For example, I save about Rp 400,000 a month.']],
+['Concluding sentence','The last sentence sums up or links to the next paragraph. Stay on one idea: anything off-topic goes.',['For these reasons, more people should consider cycling.']]],
+quiz:[['mc','The best topic sentence for a paragraph about the benefits of cycling:',['I bought a bike last year.','Cycling to work has several clear benefits.','Bikes have two wheels.'],1,'It states the main idea clearly.'],
+['mc','A supporting sentence should…',['introduce a new topic','explain or prove the main idea','repeat the topic sentence word for word'],1,'Support develops the main idea.'],
+['mc','Which sentence does NOT belong in a paragraph about saving money?',['Cooking at home is cheaper than eating out.','Many banks pay interest on savings.','My favourite colour is blue.'],2,'It is off-topic.']]},
+{id:'w4',lvl:'B2',t:'Cohesion: making ideas flow',why:'Cohesion is what makes a text easy to read: each sentence connects to the one before.',
+rules:[['Reference words','Use <b>this, these, such, it, they</b> to refer back instead of repeating a noun.',['Many students work part-time. This helps them pay their fees.']],
+['Linkers and sequencers','Signal the relationship between ideas: <b>however</b> (contrast), <b>as a result</b> (result), <b>for instance</b> (example), <b>first, then, finally</b> (order).',['Prices rose sharply. As a result, sales fell.']],
+['Synonyms','Vary key words so you don’t repeat the same noun five times: problem → issue → challenge.',[]]],
+quiz:[['mc','“Many students work part-time. ___ helps them pay their fees.”',['This','These','Those'],0,'“This” refers to the whole previous idea.'],
+['mc','Which linker shows a result?',['However','As a result','For example'],1,'It introduces a consequence.'],
+['mc','Which linker introduces an example?',['For instance','Therefore','Moreover'],0,'For instance = for example.'],
+['mc','A synonym for “problem” in formal writing:',['issue','thing','stuff'],0,'“Issue” is formal and precise.']]},
+{id:'w5',lvl:'B2',t:'Formal and informal writing',why:'The same message needs different words for a manager, a friend or an official.',
+rules:[['Formal style','No contractions, fewer phrasal verbs, no slang, complete sentences and indirect polite requests.',['I would be grateful if you could send me the file.','I am writing to enquire about the position.']],
+['Formal word choices','find out → <b>discover</b> · look into → <b>investigate</b> · get → <b>receive / obtain</b> · ask for → <b>request</b> · help → <b>assist</b> · need → <b>require</b>',[]],
+['Informal style','Contractions, phrasal verbs, direct questions and a friendly tone are fine with friends.',['Hey! Can you send me the file? Thanks!']]],
+quiz:[['mc','The most formal way to ask:',['Send me the file.','Can you send the file?','I would be grateful if you could send me the file.'],2,'Indirect and polite.'],
+['mc','Formal equivalent of “find out”:',['discover','look out','get'],0,'“Discover” is the formal verb.'],
+['mc','Suitable opening for an email to a manager:',['Hey! What’s up?','Dear Mr Hartono,','Yo boss,'],1,'Formal greeting.'],
+['mc','Formal equivalent of “got” in “I got your email”:',['received','took','grabbed'],0,'Received.']]},
+{id:'w6',lvl:'B2',t:'Clear and concise writing',why:'Shorter is usually stronger. Cutting empty words makes your ideas easier to follow.',
+rules:[['Cut empty phrases','due to the fact that → <b>because</b> · in order to → <b>to</b> · at this point in time → <b>now</b> · in my personal opinion, I think → <b>I think</b>',[]],
+['Use strong verbs','make a decision → <b>decide</b> · give an explanation → <b>explain</b> · carry out an investigation → <b>investigate</b>',['We decided to postpone the meeting.']],
+['Prefer the active voice','The active is usually shorter and clearer. Use the passive when the doer doesn’t matter.',['I wrote the report. (not “The report was written by me.”)']]],
+quiz:[['mc','A shorter version of “due to the fact that”:',['because','although','in spite'],0,'Because.'],
+['mc','The best version:',['We made a decision to postpone the meeting.','We decided to postpone the meeting.'],1,'A strong verb is shorter.'],
+['mc','Which is clearer?',['The report was written by me.','I wrote the report.'],1,'The active voice is direct.'],
+['mc','The best edit of “In my personal opinion, I think that…”',['I think that…','I personally think in my opinion…','Personally, in my opinion, I think…'],0,'Say it once.']]}
+];
+
+const WTASKS=[
+{id:'t1',t:'Formal email: asking for leave',formal:true,min:120,max:160,prompt:'Write an email to your manager asking for two days off next week. Explain why, and explain how your work will be covered while you are away.',
+check:['Formal greeting (Dear …)','Purpose stated in the first sentence','A clear reason','How your work will be covered','A polite request (I would be grateful if…)','Formal closing (Kind regards)','No contractions'],
+model:`Dear Ms Wulandari,
+
+I am writing to request two days of leave next Thursday and Friday.
+
+My sister is getting married in Yogyakarta, and I would like to attend the ceremony and help my family with the preparations. I have checked the team calendar, and there are no client meetings planned on those days.
+
+Before I leave, I will finish the monthly report and send it to you on Wednesday afternoon. Dimas has kindly agreed to answer any urgent emails while I am away, and I will brief him on the two open projects.
+
+I would be grateful if you could let me know whether this is possible. Please tell me if you need any further information.
+
+Kind regards,
+Andi`},
+{id:'t2',t:'Informal email: recommending your city',formal:false,min:120,max:160,prompt:'A friend from another country is visiting your city for the first time. Write an email recommending two places to visit and one place to eat. Give reasons.',
+check:['Friendly greeting','Two places with reasons','One place to eat, with a dish to try','A practical tip (transport, time, price)','Friendly closing'],
+model:`Hi Sam,
+
+I’m so happy you’re finally coming! Here are a few ideas for your trip.
+
+First, you should definitely visit the old town in the morning, before it gets too hot. The buildings are beautiful, and there’s a small museum that explains the city’s history really well. After that, take a taxi up to the hills. The view of the city at sunset is amazing, and it’s much cooler up there.
+
+For food, you have to try the night market near the main square. Go for the grilled satay with peanut sauce. It’s cheap, delicious and very local.
+
+One tip: avoid driving between five and seven in the evening. The traffic is terrible, so it’s better to walk or use an app to book a motorbike taxi.
+
+Can’t wait to see you!
+
+Andi`},
+{id:'t3',t:'Opinion paragraph: city or small town?',formal:true,min:140,max:180,prompt:'Is it better to live in a big city or a small town? Write one paragraph with a clear topic sentence, two reasons, an example and a concluding sentence.',
+check:['Topic sentence with your opinion','Reason 1 with support','Reason 2 with support','A specific example','Concluding sentence','Linkers (firstly, in addition, for example)'],
+model:`In my view, a big city is a better place to live for young people who are starting their careers. Firstly, cities offer far more job opportunities. Large companies, government offices and new start-ups are usually based in the capital, so it is easier to find work that matches your qualifications. In addition, cities make it easier to keep learning. There are more universities, libraries, training courses and events where people can meet others in their field. For example, a friend of mine moved to Jakarta after graduating and joined a weekly English club and two professional workshops in her first month, which would have been impossible in her home town. Admittedly, city life is more expensive and stressful. However, for someone who wants to grow professionally, the advantages clearly outweigh the disadvantages.`},
+{id:'t4',t:'Story: a day that went wrong',formal:false,min:140,max:180,prompt:'Write about a day that did not go as planned. Use the past simple, the past continuous and the past perfect at least once each. End with how you felt.',
+check:['Set the scene (time, place)','Past continuous for the background','Past perfect for an earlier event','Sequence words (then, suddenly, eventually)','An ending with your feelings'],
+model:`Last March, I had an important job interview at nine o’clock in the morning. I had prepared for days, and I felt confident when I left home.
+
+I was waiting for the bus when it started to rain heavily. Ten minutes later, the bus still hadn’t come, so I decided to take a motorbike taxi. Halfway there, the driver suddenly stopped. The road was flooded, and nobody could get through.
+
+I walked the rest of the way in the rain. When I finally arrived, my shirt was wet and the interview had already started. I apologised and explained what had happened. To my surprise, the interviewer smiled and said that half the candidates were stuck in traffic.
+
+In the end, I didn’t get the job, but I learned something important that day: always leave much earlier than you think you need to.`},
+{id:'t5',t:'Problem and solution: traffic jams',formal:true,min:180,max:230,prompt:'Traffic jams are a serious problem in many cities. Write two paragraphs: one explaining the main causes, and one suggesting solutions.',
+check:['Paragraph 1: causes with explanation','Paragraph 2: solutions with explanation','Topic sentence in each paragraph','Cause and result linkers (because of, as a result)','Formal tone, no contractions'],
+model:`Traffic congestion in large cities has two main causes. The first is the rapid growth in private vehicles. As incomes rise, more families buy cars and motorbikes, but roads cannot expand at the same speed. The second cause is poor public transport. When buses are slow, crowded or unreliable, people choose to drive, even for short journeys. As a result, roads become full during rush hour, and a ten-kilometre trip can take more than an hour.
+
+Several measures could reduce the problem. Governments should invest in fast and affordable public transport, such as metro lines and dedicated bus lanes, so that it becomes a real alternative to driving. In addition, cities could introduce road charges in central areas at peak times, which would encourage drivers to travel at different hours or switch to public transport. Finally, employers can help by allowing flexible working hours and working from home a few days a week. If these steps were combined, traffic would become more manageable and cities would be cleaner and healthier places to live.`},
+{id:'t6',t:'Describe a process: making coffee',formal:true,min:120,max:160,prompt:'Explain how to make a good cup of coffee (or tea) at home. Use sequencing words and at least two passive sentences.',
+check:['Short introduction','Steps in order (first, next, after that, finally)','At least two passive sentences','Precise verbs (boil, grind, pour, stir)','A final tip'],
+model:`Making a good cup of coffee at home is simple if a few steps are followed carefully.
+
+First, fresh water is boiled and left to cool for about thirty seconds, because boiling water can burn the coffee. Meanwhile, the coffee beans are ground to a medium size. Next, two tablespoons of coffee are placed in a filter or a French press for each cup.
+
+After that, the hot water is poured slowly over the coffee, and the mixture is stirred gently. It should then be left to brew for about four minutes. Finally, the coffee is filtered or pressed and poured into a warm cup. Milk or sugar can be added, depending on your taste.
+
+The most important tip is to use freshly ground beans, as they give the coffee much more flavour.`}
+];
+
+const SLESS=[
+{id:'s1',lvl:'B1',t:'Extending your answers',why:'Short answers end conversations. Extending them shows your range and keeps people interested.',
+rules:[['Answer → Reason → Example → Extra','Give a direct answer, explain why, add a real example, then one extra thought.',['Do you like cooking? — Yes, I really do. I find it relaxing after work. For example, every Sunday I cook nasi goreng for my family. I’d love to take a proper cooking class one day.']],
+['Useful phrases','The main reason is… · For example,… · On top of that,… · That’s why…',[]],
+['Avoid one-word answers','Even a simple question deserves two or three sentences.',[]]],
+quiz:[['mc','Q: Do you like cooking? Which answer is best?',['Yes.','Yes, I do. I find it relaxing after work, and I often cook for my family on Sundays.','Yes, cooking, I like.'],1,'It answers, gives a reason and an example.'],
+['mc','Which phrase adds an example?',['For instance,','In conclusion,','Anyway,'],0,'For instance = for example.'],
+['mc','What is missing: “I prefer trains. They’re more comfortable.”',['an answer','a reason','an example'],2,'There is an answer and a reason, but no example.']]},
+{id:'s2',lvl:'B1',t:'Sounding natural: discourse markers',why:'Small words like “well” and “actually” make speech sound natural and help you organise your thoughts.',
+rules:[['Starting and thinking','<b>Well,…</b> · <b>Let me think…</b> · <b>That’s a good question.</b>',['Well, I suppose it depends on the situation.']],
+['Correcting and clarifying','<b>Actually,…</b> corrects or adds a surprising fact. <b>I mean,…</b> explains more clearly.',['Actually, it starts at eight, not nine.','It’s expensive. I mean, it’s twice the normal price.']],
+['Changing topic','<b>Anyway,…</b> · <b>By the way,…</b>',['Anyway, how was your trip?']],
+['Don’t overuse','One or two per answer is natural. “You know” in every sentence sounds nervous.',[]]],
+quiz:[['mc','To correct a wrong idea politely:',['Actually, it starts at eight, not nine.','Anyway, it starts at eight.','By the way, it starts at eight.'],0,'“Actually” corrects.'],
+['mc','To change the topic:',['Anyway, how was your trip?','Actually, how was your trip?','I mean, how was your trip?'],0,'“Anyway” moves on.'],
+['mc','To explain more clearly what you just said:',['I mean,','Well,','So far,'],0,'“I mean” clarifies.']]},
+{id:'s3',lvl:'B1',t:'Agreeing and disagreeing politely',why:'Direct disagreement can sound rude in English. A soft opening keeps the conversation friendly.',
+rules:[['Agreeing','<b>Absolutely.</b> · <b>I couldn’t agree more.</b> · <b>That’s a good point.</b> · <b>Exactly.</b>',[]],
+['Disagreeing softly','<b>I see what you mean, but…</b> · <b>I’m not sure I agree.</b> · <b>I see it a bit differently.</b> · <b>That’s true, but have you considered…?</b>',[]],
+['Partly agreeing','<b>To some extent, yes.</b> · <b>You’re right about…, but…</b>',[]]],
+quiz:[['mc','The most polite disagreement:',['You’re wrong.','I see what you mean, but I’m not sure I agree.','No way.'],1,'Acknowledge first, then disagree.'],
+['mc','Strong agreement:',['I couldn’t agree more.','I couldn’t agree.','I don’t agree more.'],0,'“I couldn’t agree more” = I agree completely.'],
+['mc','Partial agreement:',['To some extent, yes.','Absolutely.','Not at all.'],0,'Agreeing only partly.']]},
+{id:'s4',lvl:'B1',t:'Asking for clarification',why:'Nobody understands everything. Asking well is a strength, not a weakness.',
+rules:[['When you didn’t hear','<b>Sorry, could you say that again?</b> · <b>Could you speak a bit more slowly?</b> · <b>Sorry, did you say fifteen or fifty?</b>',[]],
+['When you didn’t understand','<b>What do you mean by…?</b> · <b>Could you give me an example?</b> · <b>How do you spell that?</b>',[]],
+['Checking','<b>So, are you saying that…?</b> · <b>Just to check,…</b> · <b>If I understand correctly,…</b>',[]]],
+quiz:[['mc','You didn’t hear a number:',['Sorry, did you say fifteen or fifty?','What?','Repeat.'],0,'Specific and polite.'],
+['mc','To check you understood:',['So, are you saying that the meeting is cancelled?','Meeting cancelled?','Why cancelled?'],0,'A full checking question.'],
+['mc','A natural way to ask about a word:',['What do you mean by “deadline”?','Deadline is what?','Explain deadline.'],0,'Polite and natural.']]},
+{id:'s5',lvl:'B2',t:'Telling a story',why:'Stories are how people share experiences. Good structure and the right tenses keep listeners with you.',
+rules:[['Structure','<b>Set the scene</b> (when, where, what was happening) → <b>events</b> in order → <b>the ending</b> and how you felt.',[]],
+['Tenses','Past continuous for the background, past simple for events, past perfect for anything earlier.',['It was raining and I was waiting for the bus when my phone rang. I had forgotten the meeting!']],
+['Sequencers and reactions','first · then · after that · suddenly · in the end · eventually. Listeners react: <b>Really?</b> · <b>No way!</b> · <b>What happened next?</b>',[]]],
+quiz:[['mc','The best way to set the scene:',['It was raining and I was waiting for the bus when…','I wait the bus. It rain.','Rain. Bus. Waiting.'],0,'Past continuous sets the background.'],
+['mc','Which word shows something unexpected?',['Suddenly,','Firstly,','In addition,'],0,'“Suddenly” signals surprise.'],
+['mc','A good listener reaction:',['What happened next?','Next.','I know.'],0,'It shows interest.']]},
+{id:'s6',lvl:'B2',t:'Giving opinions with nuance',why:'Strong, absolute statements sound simplistic. Careful language sounds thoughtful and more fluent.',
+rules:[['Giving a view','<b>I’d say that…</b> · <b>In my view,…</b> · <b>I tend to think that…</b>',[]],
+['Balancing','<b>On the one hand,… on the other hand,…</b> · <b>It depends on…</b> · <b>That said,…</b>',[]],
+['Hedging','Use <b>most, many, often, tend to, might</b> instead of <b>all, always, never</b>, unless you are sure.',['Most students find exams stressful. (not “Everyone hates exams.”)']]],
+quiz:[['mc','The more careful statement:',['Everyone hates exams.','Most students find exams stressful.'],1,'It avoids an absolute claim.'],
+['mc','Which shows a balanced view?',['On the one hand it saves time; on the other hand it costs more.','It is the best.','It is terrible.'],0,'Both sides are given.'],
+['mc','Which is a hedge?',['I tend to think that…','Obviously,…','Definitely,…'],0,'It softens the claim.']]}
+];
+
+const SITUATIONS=[
+{id:'c1',t:'Job interview',set:'You are in a job interview for a position you really want.',qs:['Tell me a little about yourself.','What are your main strengths?','Describe a challenge you faced and how you dealt with it.','Where do you see yourself in five years?']},
+{id:'c2',t:'Small talk with a new colleague',set:'It is your first week at a new job. A colleague starts chatting with you in the break room.',qs:['How was your weekend?','So, what did you do before you joined us?','Have you found a good place to have lunch around here yet?']},
+{id:'c3',t:'Solving a problem politely',set:'You are a hotel guest. The air conditioning in your room is not working. Speak to the receptionist.',qs:['Good evening. How can I help you?','I’m sorry about that. Unfortunately, all our other rooms are full tonight. What would you like us to do?','Is there anything else we can do to make your stay more comfortable?']},
+{id:'c4',t:'Talking about your city',set:'A visitor wants to know about the place where you live.',qs:['What is your city known for?','How has it changed in the last ten years?','If you could change one thing about it, what would it be?']},
+{id:'c5',t:'Technology in daily life',set:'A friend is asking for your opinion.',qs:['How do you use your phone on a typical day?','Do you think people spend too much time online?','What piece of technology could you not live without, and why?']},
+{id:'c6',t:'Telling stories',set:'You are chatting with friends over dinner.',qs:['Tell me about a time you got lost.','What is one of your happiest childhood memories?','Tell me about a time something went wrong at work or school.']}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayK=()=>keyOf(new Date());
+const parseKey=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const diffDays=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
+const fmtDate=k=>parseKey(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const wc=t=>{t=String(t||'').trim();return t?t.split(/\s+/).length:0};
+const isKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||'');
+const nz=s=>String(s??'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”()]/g,' ').replace(/\s+/g,' ').trim();
+const NEWMAX=8,INT={1:1,2:2,3:4,4:8,5:16,6:32};
+const ICON={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>'
+};
+
+/* ---------- index of lessons ---------- */
+const SECS={
+ grammar:{list:GRAMMAR,name:'Grammar',unit:'Unit',code:'g',href:i=>'#grammar-'+(i+1)},
+ pronunciation:{list:PRON,name:'Pronunciation',unit:'Lesson',code:'p',href:i=>'#pronunciation-'+(i+1)},
+ writing:{list:WLESS,name:'Writing',unit:'Lesson',code:'w',href:i=>'#writing-l'+(i+1)},
+ speaking:{list:SLESS,name:'Speaking',unit:'Lesson',code:'s',href:i=>'#speaking-l'+(i+1)}
+};
+const LES={};for(const [sec,o] of Object.entries(SECS)) o.list.forEach((l,i)=>{LES[l.id]={l,sec,i}});
+const NLESS=Object.keys(LES).length;
+const WORDS=DECKS.flatMap(d=>d.items.map(([w,m,e])=>({k:d.id+':'+w,w,m,e,deck:d.id})));
+const PHR=[['Starting','Well, let me think…','That’s a good question.','To be honest,…'],['Reasons and examples','The main reason is…','For example,… / For instance,…','On top of that,…'],['Opinions','I’d say that…','I tend to think that…','It depends on…'],['Agreeing and disagreeing','That’s a good point.','I see what you mean, but…','To some extent, yes.'],['Checking','Sorry, could you say that again?','What do you mean by…?','So, are you saying that…?'],['Finishing','So, overall,…','That’s why…','Anyway, that’s my view.']];
+
+/* ---------- state ---------- */
+const LSK='daily-english:v1';
+let firstRun=false;
+const blank=()=>({v:1,name:'',done:{},vocab:{},newLog:{d:'',n:0},mist:{},drafts:{},fb:{},log:{},updated:0});
+function norm(s){
+ const o=Object.assign(blank(),s&&typeof s==='object'?s:{});
+ for(const k of ['done','vocab','mist','drafts','fb','log']) if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]={};
+ if(!o.newLog||typeof o.newLog!=='object') o.newLog={d:'',n:0};
+ o.name=String(o.name||'').slice(0,40);return o;
+}
+function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(LSK)||'null')}catch(e){}if(!s){s=blank();firstRun=true}return norm(s)}
+let S=loadLocal();
+const U={qa:{},qs:{},flip:false,deck:'all',vsent:'',pd:null,shOn:-1,shHeard:'',sp:{},model:{},rv:null,busy:false,reset:false,clr:false};
+let ref=null,writing=false,again=false,dirty=false,saveT=0,syncState='local';
+const cap={sample:null,dict:null,tts:null};let ttsState='idle',dictOn=false,dictTo=null;
+function writeLocal(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function save(){S.updated=Date.now();dirty=true;writeLocal();clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+async function flush(){if(!ref) return;if(writing){again=true;return}writing=true;const body=JSON.parse(JSON.stringify(S));
+ try{await ref.set(body);if(S.updated===body.updated) dirty=false;setSync('synced')}catch(e){setSync(e&&e.code==='quota_exceeded'?'full':'error')}
+ writing=false;if(again){again=false;flush()}}
+function merge(r,l){
+ const o=norm(JSON.parse(JSON.stringify(r)));
+ if((+l.updated||0)>(+r.updated||0)) o.name=l.name||o.name;
+ for(const [k,v] of Object.entries(l.done)){const a=o.done[k];if(!a||(v.ok&&!a.ok)||(v.best||0)>(a.best||0)) o.done[k]=v}
+ for(const [k,v] of Object.entries(l.vocab)) if(!o.vocab[k]||(v.b||0)>(o.vocab[k].b||0)) o.vocab[k]=v;
+ for(const [k,v] of Object.entries(l.mist)) if(!o.mist[k]) o.mist[k]=v;
+ for(const [k,v] of Object.entries(l.drafts)) if(String(v).length>String(o.drafts[k]||'').length) o.drafts[k]=v;
+ for(const [k,v] of Object.entries(l.fb)) if(!o.fb[k]||(v.at||0)>(o.fb[k].at||0)) o.fb[k]=v;
+ for(const [d,v] of Object.entries(l.log)){const a=o.log[d]||(o.log[d]={});for(const [k,n] of Object.entries(v)) a[k]=Math.max(a[k]||0,n)}
+ if(l.newLog.d===o.newLog.d) o.newLog.n=Math.max(o.newLog.n,l.newLog.n);else if(l.newLog.d>o.newLog.d) o.newLog=l.newLog;
+ o.updated=Math.max(+r.updated||0,+l.updated||0);return o;
+}
+const SYNC={local:['','Saved in this browser'],connecting:['','Connecting to your account…'],synced:['ok','Synced to your Claude account'],slow:['warn',"Can't reach your account yet. Saved in this browser."],error:['warn','Sync paused. Saved in this browser.'],full:['warn','Account storage is full. Saved in this browser.']};
+function setSync(s){syncState=s;const [c,t]=SYNC[s]||SYNC.local;const h=`<i class="dot ${c}"></i>${t}`;const a=$('#sync');if(a) a.innerHTML=h;const b=$('#sync2');if(b) b.innerHTML=h}
+
+/* ---------- derived ---------- */
+const passMark=n=>Math.max(1,Math.round(n*.75));
+function isDone(id){const d=S.done[id];if(!d) return false;if(d.ok) return true;return (d.best||0)>=passMark(d.n||1)}
+function logAct(k,n){const t=todayK(),d=S.log[t]||(S.log[t]={});d[k]=(d[k]||0)+(n||1)}
+const active=d=>!!d&&Object.values(d).some(v=>v>0);
+function streaks(){const k=todayK();let cur=0,d=active(S.log[k])?k:addDays(k,-1),g=0;while(active(S.log[d])&&g++<3000){cur++;d=addDays(d,-1)}
+ let best=0,run=0,prev=null;for(const x of Object.keys(S.log).filter(x=>active(S.log[x])).sort()){run=prev&&diffDays(prev,x)===1?run+1:1;best=Math.max(best,run);prev=x}return {cur,best:Math.max(best,cur)}}
+const lessonsDone=()=>Object.keys(LES).filter(isDone).length;
+function vqueue(deck){const k=todayK(),pool=WORDS.filter(w=>deck==='all'||w.deck===deck);
+ const due=pool.filter(w=>S.vocab[w.k]&&S.vocab[w.k].due<=k).sort((a,b)=>{const A=S.vocab[a.k],B=S.vocab[b.k];return A.due<B.due?-1:A.due>B.due?1:(A.t||0)-(B.t||0)});
+ const used=S.newLog.d===k?S.newLog.n:0,fresh=pool.filter(w=>!S.vocab[w.k]).slice(0,Math.max(0,NEWMAX-used));return {due,fresh,q:[...due,...fresh]}}
+const deckStat=id=>{const it=WORDS.filter(w=>w.deck===id);let m=0,l=0;it.forEach(w=>{const v=S.vocab[w.k];if(v&&v.b>=4) m++;else if(v) l++});return {n:it.length,m,l}};
+function nextUp(){
+ for(const sec of ['grammar','pronunciation','writing','speaking']){const o=SECS[sec];const i=o.list.findIndex(l=>!isDone(l.id));if(i>=0) return {sec,i,l:o.list[i],o}}
+ return null;
+}
+const mistKeys=()=>Object.keys(S.mist).filter(k=>{const [id,i]=k.split('#');return LES[id]&&LES[id].l.quiz[+i]}).sort((a,b)=>(S.mist[a].at||0)-(S.mist[b].at||0));
+
+/* ---------- small UI ---------- */
+let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+const sayBtn=t=>`<button class="say needs-tts" data-act="say" data-say="${esc(t)}" aria-label="Listen">${ICON.spk}</button>`;
+function copyText(text){const show=()=>{$('#cpyt').value=text;$('#cpy').classList.add('open');$('#cpyt').focus();$('#cpyt').select()};
+ try{navigator.clipboard.writeText(text).then(()=>toast('Copied. Paste it into a Claude chat.'),show)}catch(e){show()}}
+function speak(text,opts){const t=cap.tts;if(!t) return;if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}
+ t.speak(String(text).slice(0,2000),Object.assign({language:'en'},opts||{})).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}})}
+const crumb=(...p)=>`<nav class="crumb small">${p.map(([t,h])=>h?`<a href="${h}">${t}</a>`:`<span>${t}</span>`).join(' / ')}</nav>`;
+const lvlChip=l=>`<span class="lv lv-${l}">${l}</span>`;
+
+/* ---------- quiz ---------- */
+function quizItems(qid){
+ if(qid==='rv') return (U.rv||[]).map(k=>{const [id,i]=k.split('#'),L=LES[id];return L&&L.l.quiz[+i]?{k,src:L.l.t,q:L.l.quiz[+i]}:null}).filter(Boolean);
+ const L=LES[qid];return L?L.l.quiz.map((q,i)=>({k:qid+'#'+i,q})):[];
+}
+const isRight=(q,a)=>q[0]==='mc'?a===q[3]:(a!=null&&String(a).trim()!==''&&q[2].some(x=>nz(x)===nz(a)));
+
+function quizHTML(qid,title){
+ const items=quizItems(qid),ans=U.qa[qid]||(U.qa[qid]={}),sub=!!U.qs[qid];
+ const answered=items.filter((it,i)=>ans[i]!=null&&String(ans[i]).trim()!=='').length,score=items.reduce((a,it,i)=>a+(isRight(it.q,ans[i])?1:0),0);
+ return `<div class="card quiz" id="quiz"><div class="row sb"><h2>${title||'Practice'}</h2><span class="small mut">${items.length} questions · pass ${passMark(items.length)}</span></div>
+ ${items.map((it,i)=>{const q=it.q,ok=sub?isRight(q,ans[i]):null;let body;
+  if(q[0]==='mc') body=`<div class="opts">${q[2].map((o,j)=>`<button class="opt ${sub&&j===q[3]?'right':sub&&ans[i]===j?'wrong':''}" data-act="qmc" data-q="${qid}" data-i="${i}" data-v="${j}" aria-pressed="${ans[i]===j}" ${sub?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  else body=`<input type="text" id="g-${qid}-${i}" data-inp="qgap" data-q="${qid}" data-i="${i}" value="${esc(ans[i]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${sub?'disabled':''} aria-label="Answer to question ${i+1}">${sub&&!ok?`<div class="ans">Answer: <b>${esc(q[2][0])}</b></div>`:''}`;
+  return `<div class="qi ${ok===true?'ok':ok===false?'no':''}">${it.src?`<div class="small mut">${esc(it.src)}</div>`:''}<p class="qq"><span class="qn">${i+1}</span><span>${esc(q[1])}</span></p>${body}${sub?`<p class="x">${esc(q[0]==='mc'?q[4]:q[3])}</p>`:''}</div>`}).join('')}
+ ${sub?`<div class="qres"><b class="disp">${score} / ${items.length}</b><span>${qid==='rv'?(score===items.length?'All correct. Answers you get right twice leave the list.':'Wrong answers stay on your list.'):score>=passMark(items.length)?'Passed. Lesson complete.':'Read the explanations, then try again.'}</span><button class="btn ghost" data-act="qretry" data-q="${qid}">Try again</button></div>`
+ :`<button class="btn" id="qcheck-${qid}" data-act="qcheck" data-q="${qid}" ${answered<items.length?'disabled':''}>Check answers</button>`}</div>`;
+}
+
+/* ---------- pronunciation extras ---------- */
+function pairsHTML(L){
+ const P=U.pd&&U.pd.id===L.id?U.pd:(U.pd={id:L.id,n:0,score:0,cur:null,pi:0,ans:null}),pair=L.pairs[P.pi],fin=P.n>=8;
+ return `<div class="card" id="pairs"><h2>Listen and choose</h2><p class="small mut" style="margin:6px 0 12px">Listen to one word, then choose the word you heard. Eight rounds.</p>
+ <p class="no-tts note">Audio needs a browser that can read text aloud, such as Chrome, Edge or Safari.</p>
+ ${fin?`<div class="qres"><b class="disp">${P.score} / 8</b><span>${P.score>=7?'Excellent ear.':P.score>=5?'Good. Aim for 7 next time.':'Keep going. Exaggerate the difference when you speak.'}</span><button class="btn ghost" data-act="pdreset">Again</button></div>`
+ :`<div class="row"><button class="btn blue needs-tts" data-act="pdplay">${ICON.spk}${P.cur?'Play again':'Play a word'}</button><span class="small mut">Round ${P.n+1} of 8 · score ${P.score}</span></div>
+  ${P.cur?`<div class="pairs">${pair.map(w=>`<button class="opt big ${P.ans!=null?(w===P.cur?'right':w===P.ans?'wrong':''):''}" data-act="pdpick" data-w="${esc(w)}" ${P.ans!=null?'disabled':''}>${esc(w)}</button>`).join('')}</div>
+  ${P.ans!=null?`<div class="row"><b class="${P.ans===P.cur?'okt':'badt'}">${P.ans===P.cur?'Correct.':'It was “'+esc(P.cur)+'”.'}</b><button class="btn ghost sm" data-act="pdnext">Next word</button><button class="btn ghost sm needs-tts" data-act="pdboth">Hear both</button></div>`:''}`:''}`}
+ <details class="small" style="margin-top:12px"><summary>All pairs</summary><p>${L.pairs.map(p=>p.join(' / ')).join(' · ')}</p></details></div>`;
+}
+function shadowHTML(L){
+ return `<section class="sec"><h2>Shadowing</h2><p class="mut">Listen, then say the sentence at the same speed and rhythm. <span class="needs-dict">Press “Say it”, speak, then press “Stop”: the page shows which words it recognised.</span></p>
+ ${L.shadow.map((s,i)=>`<div class="sh"><p class="shs" id="sht-${i}">${esc(s)}</p><div class="row"><button class="btn ghost sm needs-tts" data-act="say" data-say="${esc(s)}">${ICON.spk}Listen</button><button class="btn ghost sm needs-dict mic" data-act="shmic" data-i="${i}" aria-pressed="${U.shOn===i}">${ICON.mic}<span>${U.shOn===i?'Stop':'Say it'}</span></button><span class="small mut" id="shr-${i}"></span></div></div>`).join('')}</section>`;
+}
+function shadowCheck(i){
+ const L=LES[route().lesson]&&LES[route().lesson].l;if(!L||!L.shadow) return;const target=L.shadow[i];
+ const heard=nz(U.shHeard).replace(/'/g,'').split(' ').filter(Boolean),bag={};heard.forEach(w=>bag[w]=(bag[w]||0)+1);
+ let hit=0;const toks=target.split(/\s+/);
+ const html=toks.map(t=>{const w=nz(t).replace(/'/g,'').replace(/\s/g,'');if(w&&bag[w]){bag[w]--;hit++;return `<span class="hit">${esc(t)}</span>`}return `<span class="miss">${esc(t)}</span>`}).join(' ');
+ const p=$('#sht-'+i);if(p) p.innerHTML=html;const r=$('#shr-'+i);if(r) r.textContent=heard.length?`${hit} of ${toks.length} words recognised`:'Nothing was heard. Try again a little closer to the microphone.';
+ if(heard.length){logAct('p');save()}
+}
+
+/* ---------- lesson page ---------- */
+function vLesson(sec,i){
+ const o=SECS[sec],L=o.list[i];if(!L) return vList(sec);
+ const rec=S.done[L.id],n=o.list.length;
+ const ex=e=>`<li>${sayBtn(strip(e))}<span>${e}</span></li>`;
+ const tbl=L.tbl?`<div class="scroll tblw"><table><thead><tr>${L.tbl[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${L.tbl.slice(1).map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+ return `<section class="band"><div class="wrap">${crumb([o.name,'#'+sec],[`${o.unit} ${i+1}`])}
+ <div class="lhead"><div class="unitbox">${i+1}</div><div><div class="row" style="gap:8px">${lvlChip(L.lvl)}${isDone(L.id)?'<span class="lv okchip">Complete</span>':rec?`<span class="lv">Best ${rec.best} / ${rec.n}</span>`:''}</div><h1>${L.t}</h1><p class="lead">${L.why}</p><button class="btn ghost sm jump" data-act="toquiz">Jump to the test ↓</button></div></div>
+ <div class="lgrid"><div class="lmain">
+  ${L.rules.map(([h,p,exs])=>`<section class="rule"><h2>${h}</h2><p>${p}</p>${exs&&exs.length?`<ul class="exs">${exs.map(ex).join('')}</ul>`:''}</section>`).join('')}
+  ${tbl}
+  ${L.err?`<section class="sec"><h2>Common mistakes</h2><div class="errs">${L.err.map(([w,r,why])=>`<div class="er"><p class="w"><span class="mk n">×</span>${esc(w)}</p><p class="r"><span class="mk y">✓</span>${esc(r)}</p><p class="small mut">${esc(why)}</p></div>`).join('')}</div></section>`:''}
+  ${L.shadow?shadowHTML(L):''}
+ </div><aside class="lside">${L.pairs?pairsHTML(L):''}${quizHTML(L.id)}</aside></div>
+ <div class="pager">${i>0?`<a class="btn ghost" href="${o.href(i-1)}">‹ ${esc(o.list[i-1].t)}</a>`:'<span></span>'}${i<n-1?`<a class="btn" href="${o.href(i+1)}">${esc(o.list[i+1].t)} ›</a>`:`<a class="btn" href="#${sec}">Back to ${o.name}</a>`}</div>
+ </div></section>`;
+}
+
+/* ---------- lists ---------- */
+function rowHTML(href,num,t,sub,stat,cls){return `<a class="urow ${cls||''}" href="${href}"><span class="un">${num}</span><span class="ut"><b>${t}</b><span class="small mut">${sub}</span></span><span class="us">${stat}</span></a>`}
+function lessonRow(sec,l,i){const o=SECS[sec],r=S.done[l.id],d=isDone(l.id);return rowHTML(o.href(i),i+1,l.t,l.why,d?`<span class="okt">✓ ${r.best}/${r.n}</span>`:r?`<span class="mut">${r.best}/${r.n}</span>`:lvlChip(l.lvl),d?'done':'')}
+function vList(sec){
+ const o=SECS[sec],dn=o.list.filter(l=>isDone(l.id)).length;
+ const intro={grammar:'Twenty units from the foundations to upper-intermediate. Each unit has clear rules, examples you can listen to, the mistakes Indonesian speakers make most often, and a short test. Get five out of six right to complete a unit.',pronunciation:'Nine lessons on the sounds, stress and rhythm that matter most for Indonesian speakers. Train your ear with minimal pairs, then your mouth with shadowing.',writing:'Lessons on sentences, paragraphs, flow and style, then six real writing tasks with live checks and model answers.',speaking:'Lessons on the language that makes speech natural, then six situations to practise out loud.'}[sec];
+ let body;
+ if(sec==='grammar') body=[['A2','Foundations'],['B1','Intermediate'],['B2','Upper-intermediate']].map(([lv,name])=>`<h2 class="grp">${lv} · ${name}</h2><div class="ulist">${o.list.map((l,i)=>l.lvl===lv?lessonRow(sec,l,i):'').join('')}</div>`).join('');
+ else body=`<h2 class="grp">Lessons</h2><div class="ulist">${o.list.map((l,i)=>lessonRow(sec,l,i)).join('')}</div>`;
+ if(sec==='writing') body+=`<h2 class="grp">Writing tasks</h2><div class="ulist">${WTASKS.map((t,i)=>rowHTML('#writing-t'+(i+1),'T'+(i+1),t.t,`${t.min}–${t.max} words · ${t.formal?'formal':'informal'}`,isDone(t.id)?'<span class="okt">✓ done</span>':S.drafts['wt-'+t.id]?'<span class="mut">draft</span>':'',isDone(t.id)?'done':'')).join('')}</div>`;
+ if(sec==='speaking') body+=`<h2 class="grp">Practice situations</h2><div class="ulist">${SITUATIONS.map((c,i)=>rowHTML('#speaking-p'+(i+1),'P'+(i+1),c.t,c.set,isDone(c.id)?'<span class="okt">✓ practised</span>':'',isDone(c.id)?'done':'')).join('')}</div>`;
+ return `<section class="band"><div class="wrap"><div class="hd"><div><h1>${o.name}</h1><p class="lead">${intro}</p></div><div class="bigcount"><b class="disp">${dn}<span> / ${o.list.length}</span></b><span>lessons complete</span></div></div>${body}</div></section>`;
+}
+
+/* ---------- home ---------- */
+function tiles(sec){const o=SECS[sec],nx=nextUp();return o.list.map((l,i)=>{const r=S.done[l.id],d=isDone(l.id),cur=nx&&nx.l.id===l.id;return `<a class="tile ${d?'done':r?'tried':''} ${cur?'nxt':''}" href="${o.href(i)}" title="${esc(o.unit+' '+(i+1)+': '+l.t)}">${i+1}</a>`}).join('')}
+function vHome(){
+ const nx=nextUp(),st=streaks(),t=S.log[todayK()]||{},{due,fresh}=vqueue('all'),mk=mistKeys().length,h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ const mastered=WORDS.filter(w=>S.vocab[w.k]&&S.vocab[w.k].b>=4).length,actDays=Object.values(S.log).filter(active).length;
+ const plan=[
+  ['Grammar','Finish one unit test',(t.g||0)>=1,nx&&nx.sec==='grammar'?SECS.grammar.href(nx.i):'#grammar'],
+  ['Vocabulary',due.length+fresh.length?`Review ${Math.min(10,due.length+fresh.length)} cards`:'All cards done',(t.v||0)>=10||!(due.length+fresh.length),'#vocabulary'],
+  ['Pronunciation','One listening drill or shadowing',(t.p||0)>=1,'#pronunciation'],
+  ['Writing or speaking','One task or lesson',((t.w||0)+(t.s||0))>=1,'#writing']];
+ const wt=WTASKS.map((x,i)=>`<a class="tile ${isDone(x.id)?'done':S.drafts['wt-'+x.id]?'tried':''}" href="#writing-t${i+1}" title="${esc('Task: '+x.t)}">T${i+1}</a>`).join('');
+ const sp=SITUATIONS.map((x,i)=>`<a class="tile ${isDone(x.id)?'done':''}" href="#speaking-p${i+1}" title="${esc('Practice: '+x.t)}">P${i+1}</a>`).join('');
+ const dk=DECKS.map(d=>{const s=deckStat(d.id),pc=Math.round(s.m/s.n*100);return `<a class="tile deck ${pc>=80?'done':s.m+s.l?'tried':''}" href="#vocabulary" data-act="deckgo" data-d="${d.id}" title="${esc(d.t+': '+s.m+' of '+s.n+' mastered')}" style="--p:${pc}%">${d.t.split(' ')[0]}</a>`}).join('');
+ return `<section class="band"><div class="wrap hero">
+ <div><p class="lbl">${greet}${S.name?', '+esc(S.name):''}.</p><h1>Your English workbook</h1>
+  <p class="lead">Grammar, pronunciation, vocabulary, writing and speaking, from the foundations to upper-intermediate. A little every day beats a lot once a week.</p>
+  ${nx?`<a class="next" href="${nx.o.href(nx.i)}"><span class="lbl">Next up · ${nx.o.name} ${nx.o.unit.toLowerCase()} ${nx.i+1}</span><b class="disp">${nx.l.t}</b><span class="small">${nx.l.why}</span><span class="go">Start ›</span></a>`:`<div class="next"><b class="disp">Every lesson is complete.</b><span class="small">Keep your cards and mistakes list going, and write or speak every day.</span></div>`}
+  <div class="stats"><div><b>${st.cur}</b>day streak</div><div><b>${lessonsDone()}</b>of ${NLESS} lessons</div><div><b>${mastered}</b>words mastered</div><div><b>${actDays}</b>active days</div></div></div>
+ <div class="card map"><div class="row sb"><h2>Your progress</h2><span class="small mut">Tap any square</span></div>
+  <div class="mrow"><span class="ml">Grammar</span><div class="tiles">${tiles('grammar')}</div></div>
+  <div class="mrow"><span class="ml">Pronunciation</span><div class="tiles">${tiles('pronunciation')}</div></div>
+  <div class="mrow"><span class="ml">Vocabulary</span><div class="tiles">${dk}</div></div>
+  <div class="mrow"><span class="ml">Writing</span><div class="tiles">${tiles('writing')}${wt}</div></div>
+  <div class="mrow"><span class="ml">Speaking</span><div class="tiles">${tiles('speaking')}${sp}</div></div>
+  <div class="legend"><span><i class="tile done"></i>complete</span><span><i class="tile tried"></i>started</span><span><i class="tile nxt"></i>next up</span></div></div>
+ </div></section>
+ <section class="band soft"><div class="wrap two"><div><h2>Today, about 45 minutes</h2><div class="plan">${plan.map(([a,b,ok,href])=>`<a class="pl ${ok?'ok':''}" href="${href}"><span class="box">${ok?ICON.check:''}</span><span><b>${a}</b><span class="small mut">${b}</span></span></a>`).join('')}</div><p class="small mut">Ticks appear by themselves as you work.</p></div>
+ <div><h2>Your mistakes</h2>${mk?`<p>You have <b>${mk}</b> question${mk===1?'':'s'} to review. Each one leaves the list after you answer it correctly twice.</p><a class="btn blue" href="#review">Review mistakes</a>`:`<p class="mut">Questions you get wrong in any test are saved here so you can practise them again.</p>`}
+ <h2 style="margin-top:26px">How to study</h2><ul class="tips"><li>Read the rules, listen to the examples, and say them out loud.</li><li>Take the test without looking back. Then read every explanation.</li><li>Use new words in your own sentences, in writing and in speech.</li></ul></div></div></section>`;
+}
+
+/* ---------- vocabulary ---------- */
+function vVocab(){
+ const {due,fresh,q}=vqueue(U.deck),w=q[0],k=todayK(),lvl=x=>{const v=S.vocab[x.k];return !v?'New':v.b>=4?'Mastered':'Level '+v.b};
+ let card;
+ if(!w) card=`<div class="vcard" style="cursor:default;justify-content:center;text-align:center"><h2 style="font-size:40px">All done for today</h2><p class="mut">New words arrive eight a day. Come back tomorrow${U.deck!=='all'?', or choose another deck':''}.</p></div>`;
+ else card=`<div class="vcard" data-act="flip" role="button" tabindex="0" aria-label="${U.flip?'Hide the meaning':'Show the meaning'}">
+  <div class="row sb"><span class="lv">${S.vocab[w.k]?'Review · '+lvl(w):'New word'}</span><span class="small mut">${esc(DECKS.find(d=>d.id===w.deck).t)}</span></div>
+  <div class="vw">${esc(w.w)}</div>
+  ${U.flip?`<div class="vback"><p class="vm">${esc(w.m)}</p><p>“<mark>${esc(w.e)}</mark>”</p></div>`:`<p class="mut small" style="text-align:center;margin:0">Say it, guess the meaning, then tap to check</p>`}</div>
+  <div class="row" style="margin-top:14px;justify-content:center">${`<button class="btn ghost needs-tts" data-act="say" data-say="${esc(w.w+'. '+w.e)}">${ICON.spk}Listen</button>`}${U.flip?`<button class="btn ghost" data-act="grade" data-g="again">Again</button><button class="btn ghost" data-act="grade" data-g="hard">Hard</button><button class="btn blue" data-act="grade" data-g="good">${ICON.check}Got it</button>`:`<button class="btn" data-act="flip">Show meaning</button>`}</div>
+  <div class="card" style="margin-top:16px"><label for="vsent" style="margin:0">Use it in your own sentence</label><input id="vsent" type="text" data-inp="vsent" style="margin-top:8px" placeholder="Write one sentence with “${esc(w.w)}”" value="${esc(U.vsent)}"><div class="row" style="margin-top:10px"><button class="btn ghost sm needs-ai" data-act="vcheck">${ICON.spark}Check my sentence</button></div><div class="model" id="vres"></div></div>`;
+ return `<section class="band"><div class="wrap"><div class="hd"><div><h1>Vocabulary</h1><p class="lead">${WORDS.length} everyday words, phrasal verbs and collocations. Each word comes back just before you are likely to forget it.</p></div><div class="bigcount"><b class="disp">${due.length+fresh.length}</b><span>cards for today</span></div></div>
+ <div class="chips2">${[['all','All decks'],...DECKS.map(d=>[d.id,d.t])].map(([v,l])=>`<button class="chipb" data-act="deck" data-d="${v}" aria-pressed="${U.deck===v}">${esc(l)}</button>`).join('')}</div>
+ <div class="vgrid"><div>${card}</div><div class="card"><h2>Decks</h2><div class="decks">${DECKS.map(d=>{const s=deckStat(d.id);return `<button class="dk" data-act="deck" data-d="${d.id}"><span class="row sb"><b>${esc(d.t)}</b><span class="small mut">${s.m} / ${s.n}</span></span><span class="bar"><i style="width:${s.m/s.n*100}%"></i><i class="l" style="width:${s.l/s.n*100}%"></i></span></button>`}).join('')}</div>
+ <p class="small mut">Dark bar: mastered. Light bar: learning. “Got it” moves a word up a level; it then returns after 1, 2, 4, 8 and 16 days.</p>
+ <details><summary class="small">All ${WORDS.length} words</summary><div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Meaning</th><th>Level</th><th>Next</th></tr></thead><tbody>${WORDS.map(x=>{const v=S.vocab[x.k];return `<tr><td data-l="Word"><b>${esc(x.w)}</b></td><td data-l="Meaning">${esc(x.m)}</td><td data-l="Level"><span class="lv">${lvl(x)}</span></td><td data-l="Next">${v?(v.due<=k?'today':fmtDate(v.due)):''}</td></tr>`}).join('')}</tbody></table></div></details></div></div></div></section>`;
+}
+
+/* ---------- writing task ---------- */
+function wChecks(T,text){
+ const out=[],n=wc(text),paras=text.split(/\n\s*\n/).filter(p=>p.trim()).length,sents=text.split(/(?<=[.!?])\s+/).filter(s=>s.trim());
+ out.push([n>=T.min&&n<=T.max+40,`${n} words (aim for ${T.min}–${T.max})`,n<T.min?'Keep going.':n>T.max+40?'Too long: cut anything that repeats.':'']);
+ out.push([paras>=2,`${paras} paragraph${paras===1?'':'s'}`,paras<2?'Leave a blank line between paragraphs.':'']);
+ const long=sents.filter(s=>wc(s)>35).length;if(long) out.push([false,`${long} very long sentence${long>1?'s':''}`,'Over 35 words: check for a run-on and split it.']);
+ if(sents.length>3){const avg=n/sents.length;out.push([avg>=10&&avg<=24,`Average sentence: ${avg.toFixed(0)} words`,avg<10?'Join some short sentences with because, although, which.':avg>24?'Some sentences are long. Split one or two.':''])}
+ if(T.formal){const c=text.match(/\b\w+(n['’]t|['’](re|ve|ll|m|d))\b/gi);if(c) out.push([false,`Contraction in formal writing: “${c[0]}”`,'Write the full form, e.g. do not, I am, we will.'])}
+ if(/(^|[\s(])i([\s,.'’]|$)/.test(text)) out.push([false,'Lowercase “i”','The pronoun I is always a capital letter.']);
+ if(/[.!?]\s+[a-z]/.test(text)) out.push([false,'Small letter after a full stop','Start every sentence with a capital letter.']);
+ if(/,\s*however\b/i.test(text)) out.push([false,'“, however”','Probably a comma splice. Write “. However,” instead.']);
+ const stop=new Set('that this with have from they their there were what when which would will about been also because more very some into than them then your just like only other such these those many much most make made does could should after before people really thing things think'.split(' '));
+ const cnt={};(text.toLowerCase().match(/[a-z]{4,}/g)||[]).forEach(w=>{if(!stop.has(w)) cnt[w]=(cnt[w]||0)+1});
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=5) out.push([false,`“${top[0]}” appears ${top[1]} times`,'Use a synonym or a reference word (this, it, they).']);
+ return out;
+}
+const checksHTML=(T,text)=>wChecks(T,text).map(([ok,l,h])=>`<li><span class="mk ${ok?'y':'n'}">${ok?'✓':'!'}</span><span><b>${esc(l)}</b>${h?` <span class="mut">${esc(h)}</span>`:''}</span></li>`).join('');
+function vTask(i){
+ const T=WTASKS[i];if(!T) return vList('writing');const key='wt-'+T.id,txt=S.drafts[key]||'';
+ return `<section class="band"><div class="wrap">${crumb(['Writing','#writing'],['Task '+(i+1)])}
+ <div class="lhead"><div class="unitbox">T${i+1}</div><div><div class="row" style="gap:8px"><span class="lv">${T.formal?'Formal':'Informal'}</span><span class="lv">${T.min}–${T.max} words</span>${isDone(T.id)?'<span class="lv okchip">Done</span>':''}</div><h1>${T.t}</h1></div></div>
+ <div class="tgrid"><div><div class="card"><p class="qtext">${esc(T.prompt)}</p><h3>Checklist</h3><ul class="chk">${T.check.map(c=>`<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join('')}</ul></div>
+  <div class="card" style="margin-top:16px">${U.model[T.id]?`<div class="row sb"><h3 style="margin:0">Model answer</h3><button class="btn ghost sm needs-tts" data-act="say" data-say="${esc(T.model)}">${ICON.spk}Listen</button></div><div class="model">${esc(T.model)}</div><button class="btn ghost sm" data-act="tmodel" data-id="${T.id}">Hide model</button>`:`<h3 style="margin:0 0 6px">Model answer</h3><p class="small mut">Write your own first, then compare: structure, linking words and vocabulary.</p><button class="btn ghost" data-act="tmodel" data-id="${T.id}">Show the model answer</button>`}</div></div>
+ <div class="card"><div class="row sb"><span class="lbl" style="margin:0">Your answer · saved as you type</span><span class="small mut" id="wcnt">${wc(txt)} words</span></div>
+  <textarea id="essay" class="ruled" data-inp="essay" data-k="${key}" data-t="${i}" rows="16" style="margin-top:8px" aria-label="Your answer">${esc(txt)}</textarea>
+  <ul class="checks" id="wchecks">${checksHTML(T,txt)}</ul>
+  <div class="row"><button class="btn blue needs-ai" data-act="wfb" data-t="${i}" ${U.busy?'disabled':''}>${ICON.spark}Get feedback</button><button class="btn ghost" data-act="wcopy" data-t="${i}">${ICON.copy}Copy for Claude</button><button class="btn ghost" data-act="tdone" data-id="${T.id}">${isDone(T.id)?'Marked as done':'Mark as done'}</button></div></div></div>
+ <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div></div></section>`;
+}
+
+/* ---------- speaking practice ---------- */
+function vSit(i){
+ const C=SITUATIONS[i];if(!C) return vList('speaking');const qi=U.sp[C.id]||0,q=C.qs[qi],key='sp-'+C.id+'-'+qi,ans=S.drafts[key]||'';
+ return `<section class="band"><div class="wrap">${crumb(['Speaking','#speaking'],['Practice '+(i+1)])}
+ <div class="lhead"><div class="unitbox">P${i+1}</div><div>${isDone(C.id)?'<span class="lv okchip">Practised</span>':''}<h1>${C.t}</h1><p class="lead">${esc(C.set)}</p></div></div>
+ <div class="tgrid"><div class="card"><div class="row sb"><span class="lbl" style="margin:0">Question ${qi+1} of ${C.qs.length}</span><span class="row" style="gap:6px"><button class="btn ghost sm" data-act="spq" data-id="${C.id}" data-d="-1" aria-label="Previous question">‹</button><button class="btn ghost sm" data-act="spq" data-id="${C.id}" data-d="1" aria-label="Next question">›</button></span></div>
+  <p class="bigq">${esc(q)}</p><div class="row"><button class="btn ghost sm needs-tts" data-act="say" data-say="${esc(q)}">${ICON.spk}Hear the question</button></div>
+  <label for="sans" style="margin-top:18px">Your answer <span class="mut" style="font-weight:400">· <span class="needs-dict">speak with the microphone or </span>type it. Aim for at least four sentences.</span></label>
+  <textarea id="sans" data-inp="sans" data-k="${key}" rows="7" style="margin-top:8px">${esc(ans)}</textarea><div class="partial" id="partial" aria-live="polite"></div>
+  <div class="row"><button class="btn mic needs-dict" id="mic" data-act="mic" aria-pressed="${dictOn&&dictTo&&dictTo.kind==='ta'}">${ICON.mic}<span>${dictOn&&dictTo&&dictTo.kind==='ta'?'Stop':'Speak your answer'}</span></button><button class="btn blue needs-ai" data-act="sfb" data-c="${i}" ${U.busy?'disabled':''}>${ICON.spark}Get feedback</button><button class="btn ghost" data-act="scopy" data-c="${i}">${ICON.copy}Copy for Claude</button><button class="btn ghost" data-act="tdone" data-id="${C.id}">${isDone(C.id)?'Practised':'Mark as practised'}</button></div>
+  <p class="small mut">For a live conversation, open the Claude app, start voice mode and use these questions.</p></div>
+ <div class="card"><h2>Useful phrases</h2>${PHR.map(([g,...p])=>`<h3 class="ph">${g}</h3><p class="small">${p.map(esc).join(' · ')}</p>`).join('')}</div></div>
+ <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div></div></section>`;
+}
+
+/* ---------- review ---------- */
+function vReview(){
+ const keys=mistKeys();
+ if(U.rv&&U.rv.length) return `<section class="band"><div class="wrap">${crumb(['Review','#review'],['Practice'])}<div class="hd"><h1>Practise your mistakes</h1><button class="btn ghost" data-act="rvend">Back to the list</button></div><div class="rvw">${quizHTML('rv','Mixed review')}</div></div></section>`;
+ return `<section class="band"><div class="wrap"><div class="hd"><div><h1>Your mistakes</h1><p class="lead">Every question you get wrong in a test is saved here. Answer it correctly twice in review and it leaves the list.</p></div><div class="bigcount"><b class="disp">${keys.length}</b><span>to review</span></div></div>
+ ${keys.length?`<div class="row"><button class="btn blue" data-act="rvstart">Practise ${Math.min(10,keys.length)} mistakes</button><button class="btn ghost sm" data-act="rvclear">${U.clr?'Tap again to clear all':'Clear the list'}</button></div>
+ <div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Lesson</th><th>Question</th><th>Correct answer</th></tr></thead><tbody>${keys.map(k=>{const [id,i]=k.split('#'),L=LES[id],q=L.l.quiz[+i],sec=SECS[L.sec];return `<tr><td data-l="Lesson"><a href="${sec.href(L.i)}">${esc(L.l.t)}</a></td><td data-l="Question">${esc(q[1])}</td><td data-l="Answer"><b>${esc(q[0]==='mc'?q[2][q[3]]:q[2][0])}</b></td></tr>`}).join('')}</tbody></table></div>`
+ :`<div class="card" style="text-align:center;padding:48px 20px"><h2>Nothing to review</h2><p class="mut">Take a test in any lesson. Wrong answers will appear here.</p><a class="btn" href="#grammar">Go to Grammar</a></div>`}</div></section>`;
+}
+
+/* ---------- feedback ---------- */
+function fbHTML(f){
+ if(!f||typeof f!=='object') return '';
+ const crit=Array.isArray(f.criteria)?f.criteria.slice(0,4):[],fixes=Array.isArray(f.fixes)?f.fixes.slice(0,6):[],ups=Array.isArray(f.upgrades)?f.upgrades.slice(0,4):[];
+ const rc=r=>/strong/i.test(r)?'okchip':/need/i.test(r)?'badchip':'';
+ return `<div class="card fb"><div class="fbtop"><div class="levelbox"><span>Level</span><b>${esc(f.level||'–')}</b></div><div class="crit">${crit.map(c=>`<div class="cr"><span class="lv ${rc(c&&c.rating)}">${esc(c&&c.rating)}</span><div><b>${esc(c&&c.name)}</b><div class="small mut">${esc(c&&c.comment)}</div></div></div>`).join('')}</div></div>
+ ${fixes.length?`<h3>Fix these first</h3><div class="scroll"><table class="stack"><thead><tr><th>Issue</th><th>You wrote</th><th>Better</th><th>Why</th></tr></thead><tbody>${fixes.map((x,i)=>`<tr><td data-l="Issue"><b>${i+1}. ${esc(x&&x.issue)}</b></td><td data-l="You wrote"><s class="mut">${esc(x&&x.quote)}</s></td><td data-l="Better">${esc(x&&x.better)}</td><td data-l="Why">${esc(x&&x.why)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${ups.length?`<h3>Upgrades</h3>${ups.map(u=>`<div class="up"><div class="small mut">${esc(u&&u.from)}</div><div>${esc(u&&u.to)}</div></div>`).join('')}`:''}
+ ${f.next?`<div class="nextstep">Next: ${esc(f.next)}</div>`:''}<p class="small mut">Claude’s estimate using CEFR levels (A2, B1, B2, C1). Not an official result.</p></div>`;
+}
+const AIERR=e=>{const c=e&&e.code;if(c==='not_granted'){cap.sample=null;document.body.classList.remove('ai');return 'Claude feedback is off for this page. Use “Copy for Claude” instead.'}if(c==='rate_limited') return 'Claude is busy right now. Try again in a minute.';return 'That did not work. Try again, or use “Copy for Claude”.'};
+async function askJSON(prompt){const s=cap.sample;
+ if(typeof s.json==='function'){try{const v=await s.json(prompt,{modelTier:'default'});if(v&&typeof v==='object') return v}catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited')) throw e}}
+ const r=await s(prompt,{modelTier:'default'}),t=(r&&r.text)||'',a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a) throw {code:'parse'};return JSON.parse(t.slice(a,b+1))}
+const SHAPE=c=>`{"level":"B1","criteria":[${c.map(n=>`{"name":"${n}","rating":"Strong | Good | Needs work","comment":"..."}`).join(',')}],"fixes":[{"issue":"short name","quote":"exact words from the text","better":"corrected words","why":"one short, simple sentence"}],"upgrades":[{"from":"a sentence from the text","to":"a more natural, higher-level version"}],"next":"one specific thing to practise next"}`;
+function wPrompt(T,text){return `You are an experienced, honest English teacher. A learner whose first language is Indonesian (level A2–B2) wrote the text below for this task. Assess it against CEFR writing descriptors and give practical feedback in simple, clear English.
+Task (${T.formal?'formal':'informal'}, ${T.min}–${T.max} words): ${T.prompt}
+Text (${wc(text)} words):
+"""
+${text}
+"""
+Reply with JSON only, no other text, in exactly this shape:
+${SHAPE(['Task','Organisation','Vocabulary','Grammar'])}
+"level" is the CEFR level of this text, such as A2, B1, B1+, B2 or C1. Give up to 5 fixes ranked by importance and 2 or 3 upgrades. Keep each comment under 25 words.`}
+function sPrompt(C,q,text){return `You are an experienced, honest English speaking teacher. Below is a transcript of a learner's spoken answer (first language Indonesian, level A2–B2). It was typed or dictated, so ignore punctuation and capital letters. Assess it against CEFR speaking descriptors. Pronunciation cannot be judged from text, so leave it out.
+Situation: ${C.set}
+Question: ${q}
+Transcript:
+"""
+${text}
+"""
+Reply with JSON only, no other text, in exactly this shape:
+${SHAPE(['Fluency and organisation','Vocabulary','Grammar','Interaction'])}
+"Interaction" means how well it answers the question and sounds natural in this situation. Give up to 4 fixes ranked by importance and 2 upgrades. Keep each comment under 25 words.`}
+async function runFB(key,prompt,kind){
+ if(!cap.sample||U.busy) return;const text=S.drafts[key]||'';if(wc(text)<20){toast('Write a little more first: at least 20 words.');return}
+ U.busy=true;const box=$('#fbx');box.innerHTML='<div class="card fb"><b>Claude is reading your answer…</b><div class="load"><i></i></div></div>';
+ const btns=()=>document.querySelectorAll('[data-act=wfb],[data-act=sfb]');btns().forEach(b=>b.disabled=true);
+ try{const v=await askJSON(prompt);v.at=Date.now();S.fb[key]=v;const ks=Object.keys(S.fb).sort((a,b)=>(S.fb[b].at||0)-(S.fb[a].at||0));ks.slice(20).forEach(k=>delete S.fb[k]);logAct(kind);save();const b=$('#fbx');if(b){b.innerHTML=fbHTML(v);b.scrollIntoView({behavior:'smooth',block:'start'})}}
+ catch(e){const b=$('#fbx');if(b) b.innerHTML=`<div class="card fb">${esc(AIERR(e))}</div>`}
+ U.busy=false;btns().forEach(b=>b.disabled=false);
+}
+
+/* ---------- routing ---------- */
+const TABS=['home','grammar','pronunciation','vocabulary','writing','speaking','review'];
+function route(){const h=location.hash.slice(1),[tab,sub]=h.split('-');const t=TABS.includes(tab)?tab:'home';let lesson=null,kind=null,idx=-1;
+ if(sub){const m=sub.match(/^([lpt]?)(\d+)$/);if(m){idx=+m[2]-1;kind=m[1]||'l';if((t==='grammar'||t==='pronunciation')&&kind==='l'||kind==='l'&&(t==='writing'||t==='speaking')){const L=SECS[t]&&SECS[t].list[idx];if(L) lesson=L.id}}}
+ return {tab:t,kind,idx,lesson}}
+function view(r){
+ if(r.tab==='home') return vHome();if(r.tab==='vocabulary') return vVocab();if(r.tab==='review') return vReview();
+ if(r.idx>=0){if(r.tab==='writing'&&r.kind==='t') return vTask(r.idx);if(r.tab==='speaking'&&r.kind==='p') return vSit(r.idx);if(r.lesson) return vLesson(r.tab,r.idx)}
+ return vList(r.tab);
+}
+function paintHeader(){const st=streaks(),mk=mistKeys().length;$('#hstreak').textContent=`${st.cur}-day streak`;$('#hdone').textContent=`${lessonsDone()} / ${NLESS} lessons`;const b=$('#rvbadge');if(b){b.textContent=mk||'';b.hidden=!mk}}
+function render(){const r=route();$('#view').innerHTML=view(r);document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===r.tab) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paintHeader()}
+function safeRender(){const a=document.activeElement;if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&$('#view').contains(a)) return;render()}
+window.addEventListener('hashchange',()=>{U.rv=null;U.flip=false;render();window.scrollTo(0,0)});
+
+/* ---------- actions ---------- */
+const ACT={
+ qmc:b=>{const q=b.dataset.q;(U.qa[q]||(U.qa[q]={}))[+b.dataset.i]=+b.dataset.v;const y=window.scrollY;render();window.scrollTo(0,y)},
+ qcheck:b=>{const qid=b.dataset.q,items=quizItems(qid),ans=U.qa[qid]||{};U.qs[qid]=1;let score=0;
+  items.forEach((it,i)=>{const r=isRight(it.q,ans[i]);if(r){score++;const m=S.mist[it.k];if(m){if(qid==='rv'){m.c=(m.c||0)+1;if(m.c>=2) delete S.mist[it.k]}else delete S.mist[it.k]}}else S.mist[it.k]={c:0,at:Date.now()}});
+  if(qid!=='rv'){const L=LES[qid],prev=S.done[qid],was=isDone(qid);S.done[qid]={best:Math.max(score,prev?prev.best||0:0),n:items.length,d:todayK()};logAct(SECS[L.sec].code);if(!was&&isDone(qid)) toast('Lesson complete. Well done.')}else logAct('r');
+  save();const y=window.scrollY;render();window.scrollTo(0,y);const qz=$('#quiz');if(qz&&qz.getBoundingClientRect().bottom<0) qz.scrollIntoView({block:'start'})},
+ qretry:b=>{const q=b.dataset.q;U.qa[q]={};U.qs[q]=0;if(q==='rv'){const k=mistKeys();U.rv=k.slice(0,10);if(!U.rv.length){U.rv=null}}render();const qz=$('#quiz');if(qz) qz.scrollIntoView({block:'start'})},
+ say:b=>speak(b.dataset.say),
+ toquiz:()=>{const q=$('#quiz');if(q) q.scrollIntoView({behavior:'smooth',block:'start'})},
+ pdplay:()=>{const L=LES[U.pd.id].l,P=U.pd;if(!P.cur){P.pi=Math.floor(Math.random()*L.pairs.length);P.cur=L.pairs[P.pi][Math.random()<.5?0:1];P.ans=null}speak(P.cur);render()},
+ pdpick:b=>{const P=U.pd;if(!P||!P.cur||P.ans!=null) return;P.ans=b.dataset.w;if(P.ans===P.cur) P.score++;render()},
+ pdnext:()=>{const P=U.pd,L=LES[P.id].l;P.n++;P.ans=null;P.cur=null;if(P.n>=8){logAct('p');save();render();return}P.pi=Math.floor(Math.random()*L.pairs.length);P.cur=L.pairs[P.pi][Math.random()<.5?0:1];speak(P.cur);render()},
+ pdboth:()=>{const P=U.pd,L=LES[P.id].l;speak(L.pairs[P.pi].join('. ')+'.')},
+ pdreset:()=>{U.pd=null;render()},
+ shmic:b=>{const d=cap.dict;if(!d) return;if(dictOn){d.stop().catch(()=>{});return}const i=+b.dataset.i;U.shOn=i;U.shHeard='';dictTo={kind:'sh',i};const r=$('#shr-'+i);if(r) r.textContent='Listening…';
+  d.start().catch(e=>{U.shOn=-1;dictTo=null;if(e&&e.code==='not_granted'){cap.dict=null;document.body.classList.remove('dict');toast('The microphone is off. You can still listen and repeat.')}})},
+ mic:()=>{const d=cap.dict;if(!d) return;if(dictOn){d.stop().catch(()=>{});return}dictTo={kind:'ta',id:'sans'};
+  d.start().catch(e=>{dictTo=null;if(e&&e.code==='not_granted'){cap.dict=null;document.body.classList.remove('dict');toast('The microphone is off. You can still type your answer.')}})},
+ flip:()=>{U.flip=!U.flip;render()},
+ deck:b=>{U.deck=b.dataset.d;U.flip=false;render()},
+ deckgo:b=>{U.deck=b.dataset.d;U.flip=false;location.hash='vocabulary';render()},
+ grade:b=>{const {q}=vqueue(U.deck),w=q[0];if(!w) return;const g=b.dataset.g,k=todayK(),v=S.vocab[w.k];let box=v?v.b:0,due;
+  if(g==='again'){box=1;due=k}else if(g==='hard'){box=Math.max(1,box);due=addDays(k,1)}else{box=Math.min(6,box+1);due=addDays(k,INT[box])}
+  if(!v){if(S.newLog.d!==k) S.newLog={d:k,n:0};S.newLog.n++}S.vocab[w.k]={b:box,due,t:Date.now()};U.flip=false;U.vsent='';logAct('v');save();render()},
+ vcheck:async()=>{const {q}=vqueue(U.deck),w=q[0],s=(U.vsent||'').trim(),out=$('#vres');if(!w||!cap.sample) return;if(wc(s)<3){toast('Write a full sentence first.');return}out.textContent='Checking…';
+  try{await cap.sample(`An English learner (first language Indonesian) wrote this sentence to practise "${w.w}" (${w.m}). Reply in at most three short lines of plain text: first "Correct." or "Almost." or "Not quite."; then a corrected or more natural version; then one short tip in simple English. No other text.\nSentence: ${s}`,{modelTier:'quick',onText:({text})=>{if(text) out.textContent=text}})}catch(e){out.textContent=AIERR(e)}},
+ tmodel:b=>{U.model[b.dataset.id]=!U.model[b.dataset.id];if(U.model[b.dataset.id]) logAct('w');render()},
+ tdone:b=>{const id=b.dataset.id;if(isDone(id)) return;S.done[id]={ok:1,d:todayK()};logAct(id[0]==='t'?'w':'s');save();render();toast('Marked as done.')},
+ wfb:b=>{const T=WTASKS[+b.dataset.t];runFB('wt-'+T.id,wPrompt(T,S.drafts['wt-'+T.id]||''),'w')},
+ sfb:b=>{const C=SITUATIONS[+b.dataset.c],qi=U.sp[C.id]||0,key='sp-'+C.id+'-'+qi;runFB(key,sPrompt(C,C.qs[qi],S.drafts[key]||''),'s')},
+ wcopy:b=>{const T=WTASKS[+b.dataset.t];logAct('w');save();copyText(`Please check my English writing like a teacher. Give my CEFR level, my most important mistakes with corrections and simple explanations, and two upgraded sentences.\n\nTask: ${T.prompt}\n\nMy text:\n${S.drafts['wt-'+T.id]||''}`)},
+ scopy:b=>{const C=SITUATIONS[+b.dataset.c],qi=U.sp[C.id]||0;logAct('s');save();copyText(`Please check my spoken English answer (a transcript) like a teacher: fluency, vocabulary and grammar, my top mistakes with corrections, and a more natural version.\n\nSituation: ${C.set}\nQuestion: ${C.qs[qi]}\n\nMy answer:\n${S.drafts['sp-'+C.id+'-'+qi]||''}`)},
+ spq:b=>{const id=b.dataset.id,C=SITUATIONS.find(c=>c.id===id),n=C.qs.length;U.sp[id]=((U.sp[id]||0)+(+b.dataset.d)+n)%n;render()},
+ rvstart:()=>{U.rv=mistKeys().slice(0,10);U.qa.rv={};U.qs.rv=0;render();window.scrollTo(0,0)},
+ rvend:()=>{U.rv=null;render()},
+ rvclear:()=>{if(!U.clr){U.clr=true;render();return}S.mist={};U.clr=false;save();render()},
+ settings:()=>{$('#ovh').textContent='Settings';$('#s-name').value=S.name;U.reset=false;$('#resetb').textContent='Reset all progress';setSync(syncState);$('#ov').classList.add('open');$('#s-name').focus()},
+ close:()=>document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open')),
+ ssave:()=>{S.name=$('#s-name').value.trim().slice(0,40);save();ACT.close();render();toast('Saved.')},
+ backup:()=>copyText(JSON.stringify(S)),
+ restore:()=>{ACT.close();$('#rstt').value='';$('#rst').classList.add('open');$('#rstt').focus()},
+ dorestore:()=>{let d;try{d=JSON.parse($('#rstt').value.trim())}catch(e){toast('That text is not a valid backup.');return}if(!d||typeof d!=='object'||!d.done||!d.vocab){toast('That text is not a valid backup.');return}
+  S=norm(d);S.updated=Date.now();writeLocal();dirty=true;flush();ACT.close();render();toast('Backup restored.')},
+ reset:b=>{if(!U.reset){U.reset=true;b.textContent='Tap again to erase everything';return}const nm=S.name;S=norm(blank());S.name=nm;save();ACT.close();render();toast('Progress reset.')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled) return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') ACT.close();const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('vcard')){e.preventDefault();ACT.flip()}});
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o) ACT.close()}));
+let inT=0;
+const INP={
+ qgap:t=>{const q=t.dataset.q;(U.qa[q]||(U.qa[q]={}))[+t.dataset.i]=t.value;const items=quizItems(q),b=$('#qcheck-'+q);if(b) b.disabled=items.some((it,i)=>!String(U.qa[q][i]??'').trim())},
+ essay:t=>{const k=t.dataset.k,T=WTASKS[+t.dataset.t];S.drafts[k]=t.value.slice(0,8000);$('#wcnt').textContent=wc(t.value)+' words';clearTimeout(inT);inT=setTimeout(()=>{const c=$('#wchecks');if(c) c.innerHTML=checksHTML(T,t.value);save()},500)},
+ sans:t=>{S.drafts[t.dataset.k]=t.value.slice(0,6000);clearTimeout(inT);inT=setTimeout(save,600)},
+ vsent:t=>{U.vsent=t.value}
+};
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&INP[t.dataset.inp];if(f) f(t)});
+
+/* ---------- voice: Claude first, browser as fallback ---------- */
+function webTTS(){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined') return null;let cb=()=>{};
+ const pick=()=>{const v=ss.getVoices().filter(x=>/^en[-_]/i.test(x.lang));return v.find(x=>/GB/i.test(x.lang))||v[0]||null};
+ return {onState(f){cb=f},stop(){ss.cancel();cb({state:'idle',reason:'viewer_stopped'})},
+  speak(text,opts){opts=opts||{};ss.cancel();return new Promise(res=>{const u=new SpeechSynthesisUtterance(String(text));u.lang='en-GB';u.rate=opts.rate||0.95;const v=pick();if(v) u.voice=v;cb({state:'speaking'});const end=()=>{cb({state:'idle',reason:'completed'});res()};u.onend=end;u.onerror=end;ss.speak(u)})}}}
+function webDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R) return null;let rec=null,cbP=()=>{},cbF=()=>{},cbS=()=>{};
+ return {onPartial(f){cbP=f},onFinal(f){cbF=f},onState(f){cbS=f},
+  start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+   rec.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal) cbF({text:r[0].transcript});else p+=r[0].transcript}cbP({text:p})};
+   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed') rej({code:'not_granted'})};
+   rec.onstart=()=>{cbS({state:'listening'});res()};rec.onend=()=>cbS({state:'idle',reason:'stopped'});rec.start()}catch(e){rej({code:'error'})}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+function wireTTS(t){cap.tts=t||null;if(!t) return;document.body.classList.add('tts');t.onState(({state})=>{ttsState=state||'idle'})}
+function wireDict(d){cap.dict=d||null;if(!d) return;document.body.classList.add('dict');
+ d.onPartial(({text})=>{if(!dictTo) return;if(dictTo.kind==='ta'){const p=$('#partial');if(p) p.textContent=text||''}else{const r=$('#shr-'+dictTo.i);if(r&&text) r.textContent='Hearing: '+text}});
+ d.onFinal(({text})=>{if(!dictTo||!text) return;if(dictTo.kind==='ta'){const ta=$('#'+dictTo.id);if(!ta) return;ta.value=(ta.value.trim()+' '+String(text).trim()).trim();INP.sans(ta);const p=$('#partial');if(p) p.textContent=''}else U.shHeard+=' '+text});
+ d.onState(({state})=>{dictOn=state==='listening';
+  if(dictTo&&dictTo.kind==='ta'){const b=$('#mic');if(b){b.setAttribute('aria-pressed',String(dictOn));const s=b.querySelector('span');if(s) s.textContent=dictOn?'Stop':'Speak your answer'}if(!dictOn) dictTo=null}
+  else if(dictTo&&dictTo.kind==='sh'){const b=document.querySelector(`[data-act=shmic][data-i="${dictTo.i}"]`);if(b){b.setAttribute('aria-pressed',String(dictOn));const s=b.querySelector('span');if(s) s.textContent=dictOn?'Stop':'Say it'}
+   if(!dictOn){const i=dictTo.i;dictTo=null;U.shOn=-1;setTimeout(()=>shadowCheck(i),250)}}})}
+async function boot(){
+ const C=window.claude,has=!!(C&&typeof C.use==='function'),useOr=n=>has?C.use(n).catch(()=>null):Promise.resolve(null);
+ useOr('sample').then(s=>{cap.sample=s||null;document.body.classList.toggle('ai',!!s)});
+ useOr('tts').then(t=>{try{wireTTS(t||webTTS())}catch(e){}});
+ useOr('dictation').then(d=>{try{wireDict(d||webDict())}catch(e){}});
+ if(!has){setSync('local');return}
+ try{const [db,user]=await Promise.all([C.use('db'),C.use('user')]);const uid=user&&typeof user.id==='function'?await user.id():null;if(!db||!uid){setSync('local');return}
+  ref=db.doc('data/users/'+uid+'/workbook');setSync('connecting');let first=true;const timer=setTimeout(()=>{if(first) setSync('slow')},10000);
+  ref.onSnapshot(snap=>{const cached=!!(snap.metadata&&snap.metadata.fromCache);if(cached&&!snap.exists) return;const wasFirst=first;if(!cached){first=false;clearTimeout(timer)}
+   if(!snap.exists){if(wasFirst&&!cached) flush();if(!cached) setSync('synced');return}
+   const d=snap.data()||{};
+   if(wasFirst){const m=merge(d,S),changed=JSON.stringify(m)!==JSON.stringify(norm(JSON.parse(JSON.stringify(d))));S=m;writeLocal();safeRender();if(changed&&!cached){S.updated=Date.now();writeLocal();flush()}}
+   else if((+d.updated||0)>S.updated&&!dirty){S=norm(JSON.parse(JSON.stringify(d)));writeLocal();safeRender()}
+   if(!cached) setSync('synced')},()=>{clearTimeout(timer);setSync('error')})}catch(e){setSync('local')}
+}
+render();boot();
+if(firstRun&&!(window.claude&&typeof window.claude.use==='function')){ACT.settings();$('#ovh').textContent='Welcome! What should we call you?';$('#s-name').placeholder='Your name'}
+
+}
+</script>
+</body>
+</html>
