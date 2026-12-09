@@ -54,7 +54,7 @@ function norm(s){
 }
 function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(LSK)||'null')}catch(e){}if(!s){s=blank();firstRun=true}return norm(s)}
 let S=loadLocal();
-const U={qa:{},qs:{},lv:{},flip:false,deck:'all',vsent:'',pd:null,shOn:-1,shHeard:'',sp:{},model:{},rv:null,busy:false,reset:false,clr:false,marks:true,seen:{},rsel:null};
+const U={qa:{},qs:{},lv:{},flip:false,deck:'all',vsent:'',pd:null,shOn:-1,shHeard:'',sp:{},model:{},rv:null,busy:false,reset:false,clr:false,marks:true};
 let ref=null,writing=false,again=false,dirty=false,saveT=0,syncState='local';
 const cap={sample:null,dict:null,tts:null,ttsClaude:false};let ttsState='idle',dictOn=false,dictTo=null;
 function writeLocal(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
@@ -142,25 +142,12 @@ function gPractice(id){
 
 /* ---------- reading ---------- */
 function markup(s,pi,ctr){let out='',last=0;s.replace(MK,(m,a,b,off)=>{const gi=ctr?ctr.i++:0;out+=esc(s.slice(last,off))+`<span class="gm" role="button" tabindex="0" data-act="gnote" data-p="${pi}" data-i="${gi}" data-n="${esc(b)}">${esc(a)}</span>`;last=off+m.length;return m});return out+esc(s.slice(last))}
-function rnoteHTML(id,total){
- const seen=U.seen[id]||{},cnt=Object.keys(seen).length,sel=U.rsel&&U.rsel.id===id?U.rsel:null,pct=total?Math.round(cnt/total*100):0;
- let body;
- if(!U.marks) body=`<p class="rq">Marks are hidden.</p><p class="note">Turn on “Show grammar marks” to tap the phrases again.</p>`;
- else if(sel) body=`<span class="kicker">Paragraph ${sel.p+1} · mark ${sel.i+1} of ${total}</span><p class="rq">${esc(sel.t)}</p><p class="ra">${esc(sel.n)}</p>`;
- else body=`<p class="rq">Why this form?</p><p class="note">Tap any highlighted phrase in the story. The reason appears here, so you can keep reading without losing your place.</p>`;
- return `${body}<div class="rnav"><button class="btn ghost sm" data-act="gstep" data-d="-1" ${U.marks&&total?'':'disabled'}>‹ Previous</button><button class="btn ghost sm" data-act="gstep" data-d="1" ${U.marks&&total?'':'disabled'}>Next mark ›</button></div>
- <div class="rprog"><span class="note">Checked ${cnt} of ${total}</span><i style="--w:${pct}%"></i></div>`}
-function readHTML(id,n,L){
- const R=READS[id];if(!R) return '';const words=R.p.map(unmark).join(' ').split(/\s+/).length,marks=R.p.join(' ').match(MK),total=marks?marks.length:0,ctr={i:0};
- const rules=(L&&L.rules||[]).map(([h],k)=>`<li><button class="rlink" data-act="torule" data-k="${k+1}"><span class="rn">${n}.${k+1}</span><span>${h}</span></button></li>`).join('');
- return `<section class="reading" id="reading" data-id="${id}"><div class="wrap"><div class="rhead"><div><span class="kicker">Reading · Unit ${pad(n)}</span><h2>${esc(R.t)}</h2><p class="note">${words} words · about ${Math.max(1,Math.round(words/170))} min · ${total} marked examples. Tap a marked phrase to see why it is used.</p></div>
+function readHTML(id,n){
+ const R=READS[id];if(!R) return '';const words=R.p.map(unmark).join(' ').split(/\s+/).length,marks=R.p.join(' ').match(MK);
+ return `<section class="reading" id="reading"><div class="wrap"><div class="rhead"><div><span class="kicker">Reading · Unit ${pad(n)}</span><h2>${esc(R.t)}</h2><p class="note">${words} words · about ${Math.max(1,Math.round(words/170))} min · ${marks?marks.length:0} marked examples. Tap a marked phrase to see why it is used.</p></div>
  <div class="rtools"><button class="btn ghost sm needs-tts" data-act="readall" data-id="${id}">${ICON.spk}Listen</button><label class="switch"><input type="checkbox" data-chg="marks" ${U.marks?'checked':''}> Show grammar marks</label></div></div>
- <div class="rgrid"><div class="rbody">${R.p.map((p,i)=>`<p>${markup(p,i,ctr)}</p><div class="pnote" id="pn-${i}" hidden></div>`).join('')}</div>
- <aside class="rside">
-  <div class="panel2 rnote" id="rnote" aria-live="polite">${rnoteHTML(id,total)}</div>
-  ${rules?`<div class="rcard"><h3>Rules in this reading</h3><p class="note">Jump back to a rule if a mark is not clear.</p><ol class="rlist">${rules}</ol></div>`:''}
-  <div class="rcard"><h3>How to use it</h3><ol class="rsteps"><li>Read once for the story. Don’t stop for the marks.</li><li class="needs-tts">Press Listen and read along quietly.</li><li>Read again. Explain each mark to yourself, then tap it to check.</li><li>Close your eyes and tell the story aloud in five sentences, using the same grammar.</li></ol><button class="btn sm" data-act="toquiz">Go to the questions ↑</button></div>
- </aside></div></div></section>`;
+ <div class="rbody">${R.p.map((p,i)=>`<p>${markup(p,i)}</p><div class="pnote" id="pn-${i}" hidden></div>`).join('')}</div>
+ <p class="note" style="margin-top:22px">Read it once for the story. Then read it again with the marks on, and try to explain each one before you tap it.</p></div></section>`;
 }
 
 /* ---------- pronunciation extras ---------- */
@@ -201,7 +188,7 @@ function vLesson(sec,i){
  return `<section class="band"><div class="wrap">${crumb([o.name,'#'+sec],[`${o.unit} ${n}`])}
  <div class="lhead"><div class="unum">${pad(n)}</div><div><div class="row" style="gap:8px">${lvlChip(L.lvl)}${status}</div><h1>${L.t}</h1><p class="lead">${L.why}</p><div class="row jump"><button class="btn ghost sm" data-act="toquiz">Practice ↓</button>${g?'<button class="btn ghost sm" data-act="toread">Reading ↓</button>':''}</div></div></div>
  <div class="lgrid"><div>${rules}${tbl}${errs}${shadow}</div><aside class="lside">${L.pairs?pairsHTML(L):''}${g?gPractice(L.id):quizHTML(L.id)}</aside></div></div></section>
- ${g?readHTML(L.id,n,L):''}
+ ${g?readHTML(L.id,n):''}
  <section class="band" style="padding-top:0"><div class="wrap"><div class="pager">${i>0?`<a class="btn ghost" href="${o.href(i-1)}">‹ ${esc(o.list[i-1].t)}</a>`:'<span></span>'}${i<o.list.length-1?`<a class="btn" href="${o.href(i+1)}">${esc(o.list[i+1].t)} ›</a>`:`<a class="btn" href="#${sec}">Back to ${o.name}</a>`}</div></div></section>`;
 }
 
@@ -408,7 +395,7 @@ function view(r){
  return vList(r.tab);
 }
 function paintHeader(){const mk=mistKeys().length;$('#hstreak').textContent=`${streaks()}d streak`;const b=$('#rvbadge');if(b){b.textContent=mk||'';b.hidden=!mk}paintTimer(false)}
-function render(){const r=route();$('#view').innerHTML=view(r);document.body.classList.toggle('nomarks',!U.marks);{const rs=$('#reading');if(rs&&U.rsel&&U.rsel.id===rs.dataset.id&&U.marks){const g=rs.querySelector(`.gm[data-i="${U.rsel.i}"]`),bx=$('#pn-'+U.rsel.p);if(g) g.classList.add('sel');if(bx){bx.innerHTML=`<b>${esc(U.rsel.t)}</b> — ${esc(U.rsel.n)}`;bx.hidden=false}}}document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===r.tab) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paintHeader()}
+function render(){const r=route();$('#view').innerHTML=view(r);document.body.classList.toggle('nomarks',!U.marks);document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===r.tab) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paintHeader()}
 function safeRender(){const a=document.activeElement;if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&$('#view').contains(a)) return;render()}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 window.addEventListener('hashchange',()=>{U.rv=null;U.flip=false;render();window.scrollTo(0,0)});
@@ -428,15 +415,9 @@ const ACT={
  lvtab:b=>{U.lv[b.dataset.id]=b.dataset.lv;keepScroll(render)},
  toquiz:()=>{const q=$('#quiz');if(q) q.scrollIntoView({behavior:'smooth',block:'start'})},
  toread:()=>{const q=$('#reading');if(q) q.scrollIntoView({behavior:'smooth',block:'start'})},
- gnote:b=>{if(document.body.classList.contains('nomarks')) return;const p=b.dataset.p,box=$('#pn-'+p),sec=b.closest('.reading'),id=sec&&sec.dataset.id;if(!box||!id) return;const was=b.classList.contains('sel');
-  document.querySelectorAll('.gm.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('.pnote').forEach(x=>x.hidden=true);
-  const total=document.querySelectorAll('.reading .gm').length;
-  if(was){U.rsel=null;$('#rnote').innerHTML=rnoteHTML(id,total);return}
-  b.classList.add('sel');box.innerHTML=`<b>${esc(b.textContent)}</b> — ${esc(b.dataset.n)}`;box.hidden=false;
-  (U.seen[id]=U.seen[id]||{})[b.dataset.i]=1;U.rsel={id,i:+b.dataset.i,p:+p,t:b.textContent,n:b.dataset.n};$('#rnote').innerHTML=rnoteHTML(id,total)},
- gstep:b=>{const all=[...document.querySelectorAll('.reading .gm')];if(!all.length) return;const cur=U.rsel?U.rsel.i:-1,d=+b.dataset.d;let i=cur<0?(d>0?0:all.length-1):(cur+d+all.length)%all.length;
-  const g=all[i];if(!g.classList.contains('sel')) ACT.gnote(g);const r=g.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-20) g.scrollIntoView({behavior:'smooth',block:'center'})},
- torule:b=>{const r=$('#rule-'+b.dataset.k);if(r) r.scrollIntoView({behavior:'smooth',block:'start'})},
+ gnote:b=>{if(document.body.classList.contains('nomarks')) return;const p=b.dataset.p,box=$('#pn-'+p);if(!box) return;const was=b.classList.contains('sel');
+  document.querySelectorAll(`.gm.sel[data-p="${p}"]`).forEach(x=>x.classList.remove('sel'));
+  if(was){box.hidden=true;return}b.classList.add('sel');box.innerHTML=`<b>${esc(b.textContent)}</b> — ${esc(b.dataset.n)}`;box.hidden=false},
  readall:b=>{const R=READS[b.dataset.id];if(R) speakLines(R.p.map(unmark))},
  say:b=>speak(b.dataset.say),
  pdplay:()=>{const L=LES[U.pd.id].l,P=U.pd;if(!P.cur){P.pi=Math.floor(Math.random()*L.pairs.length);P.cur=L.pairs[P.pi][Math.random()<.5?0:1];P.ans=null}speak(P.cur);keepScroll(render)},
@@ -493,7 +474,7 @@ const INP={
  vsent:t=>{U.vsent=t.value}
 };
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&INP[t.dataset.inp];if(f) f(t)});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.chg==='theme'){setTheme(t.value);return}if(t.dataset&&t.dataset.chg==='marks'){U.marks=t.checked;document.body.classList.toggle('nomarks',!U.marks);if(!U.marks) U.rsel=null;{const rs=$('#reading'),rn=$('#rnote');if(rs&&rn) rn.innerHTML=rnoteHTML(rs.dataset.id,document.querySelectorAll('.reading .gm').length)}if(!U.marks) document.querySelectorAll('.pnote').forEach(x=>x.hidden=true),document.querySelectorAll('.gm.sel').forEach(x=>x.classList.remove('sel'))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.chg==='theme'){setTheme(t.value);return}if(t.dataset&&t.dataset.chg==='marks'){U.marks=t.checked;document.body.classList.toggle('nomarks',!U.marks);if(!U.marks) document.querySelectorAll('.pnote').forEach(x=>x.hidden=true),document.querySelectorAll('.gm.sel').forEach(x=>x.classList.remove('sel'))}});
 
 /* ---------- voice: Claude first, browser as fallback ---------- */
 function webTTS(){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined') return null;let cb=()=>{};
