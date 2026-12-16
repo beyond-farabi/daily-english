@@ -1,8 +1,8 @@
 {
 /* ---------- data ---------- */
-const W=window,GRAMMAR=W.DE_GRAMMAR||[],PRON=W.DE_PRON||[],DECKS=W.DE_DECKS||[],WLESS=W.DE_WLESS||[],WTASKS=W.DE_WTASKS||[],SLESS=W.DE_SLESS||[],SITUATIONS=W.DE_SITUATIONS||[],GX=W.DE_GX||{},GXMORE=W.DE_GXMORE||{};
+const W=window,GRAMMAR=W.DE_GRAMMAR||[],PRON=W.DE_PRON||[],DECKS=W.DE_DECKS||[],WLESS=W.DE_WLESS||[],WTASKS=W.DE_WTASKS||[],SLESS=W.DE_SLESS||[],SITUATIONS=W.DE_SITUATIONS||[],GX=W.DE_GX||{},GXMORE=W.DE_GXMORE||{},GXLONG=W.DE_GXLONG||{};
 const READS={};
-for(const id of Object.keys(GX)){const r=GX[id].read;if(!r) continue;const p=r.p.slice();(GXMORE[id]||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([pos,t])=>p.splice(pos,0,t));READS[id]={t:r.t,p}}
+for(const id of Object.keys(GX)){const r=GX[id].read;if(!r) continue;const p=r.p.slice();(GXMORE[id]||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([pos,t])=>p.splice(pos,0,t));if(GXLONG[id]){const [pos,arr]=GXLONG[id];p.splice(Math.min(pos,p.length),0,...arr)}READS[id]={t:r.t,p}}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -20,7 +20,7 @@ const nz=s=>String(s??'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?
 const MK=/\[\[([^|\]]+)\|([^\]]+)\]\]/g;
 const unmark=s=>String(s).replace(MK,'$1');
 const hm=m=>m>=60?`${Math.floor(m/60)}h ${pad(m%60)}m`:`${m}m`;
-const NEWMAX=8,INT={1:1,2:2,3:4,4:8,5:16,6:32},GLV=['e','m','h'],LVN={e:'Easy',m:'Medium',h:'Hard'},PASS=7;
+const NEWMAX=8,INT={1:1,2:2,3:4,4:8,5:16,6:32},GLV=['e','m','h'],LVN={e:'Easy',m:'Medium',h:'Hard'},PASS=8;
 const ICON={
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
@@ -50,6 +50,7 @@ function norm(s){
  const o=Object.assign(blank(),s&&typeof s==='object'?s:{});
  for(const k of ['done','vocab','mist','drafts','fb','log','study']) if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]={};
  if(!o.newLog||typeof o.newLog!=='object') o.newLog={d:'',n:0};
+ if(o.plan&&(typeof o.plan!=='object'||!(+o.plan.n>=1)||!o.plan.L||typeof o.plan.L!=='object')) delete o.plan;else if(o.plan) o.plan.n=Math.floor(+o.plan.n);
  o.name=String(o.name||'').slice(0,40);o.goal=Math.min(480,Math.max(10,+o.goal||60));return o;
 }
 function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(LSK)||'null')}catch(e){}if(!s){s=blank();firstRun=true}return norm(s)}
@@ -76,6 +77,9 @@ function merge(r,l){
  for(const [d,v] of Object.entries(l.log)){const a=o.log[d]||(o.log[d]={});for(const [k,n] of Object.entries(v)) a[k]=Math.max(a[k]||0,n)}
  for(const [d,m] of Object.entries(l.study)) o.study[d]=Math.max(o.study[d]||0,m);
  if(l.newLog.d===o.newLog.d) o.newLog.n=Math.max(o.newLog.n,l.newLog.n);else if(l.newLog.d>o.newLog.d) o.newLog=l.newLog;
+ if(l.plan&&!o.plan) o.plan=JSON.parse(JSON.stringify(l.plan));
+ else if(l.plan&&o.plan){o.plan.n=Math.max(o.plan.n,l.plan.n);for(const [n,b] of Object.entries(l.plan.L)){const a=o.plan.L[n];if(!a){o.plan.L[n]=b;continue}
+  a.d=a.d&&b.d?(a.d<b.d?a.d:b.d):(a.d||b.d||'');a.k=Math.max(+a.k||0,+b.k||0);a.v=Math.max(+a.v||0,+b.v||0);a.r=Math.max(+a.r||0,+b.r||0);a.s=a.s&&b.s?(a.s<b.s?a.s:b.s):(a.s||b.s||'');if(a.g===undefined&&b.g!==undefined) a.g=b.g}}
  o.updated=Math.max(+r.updated||0,+l.updated||0);return o;
 }
 const SYNC={local:['','Saved in this browser'],connecting:['','Connecting to your account…'],synced:['ok','Synced to your Claude account'],slow:['warn',"Can't reach your account yet. Saved in this browser."],error:['warn','Sync paused. Saved in this browser.'],full:['warn','Account storage is full. Saved in this browser.']};
@@ -87,7 +91,8 @@ const isG=id=>!!(GX[id]&&GX[id].q);
 const lvRec=(id,lv)=>{const d=S.done[id];return d&&d.lv&&d.lv[lv]||null};
 const legacyPass=id=>{const d=S.done[id];if(!d) return false;const L=d.lv?d.legacy:d;return !!(L&&L.n&&(L.best||0)>=passMark(L.n))};
 const lvPassed=(id,lv)=>{const r=lvRec(id,lv);return !!r&&(r.best||0)>=PASS};
-const lvOpen=(id,lv)=>lv==='e'||lvPassed(id,'e')||legacyPass(id);
+/* Medium opens after 8/10 on Easy, Hard after 8/10 on Medium. A level already attempted stays open. */
+const lvOpen=(id,lv)=>lv==='e'||!!lvRec(id,lv)||(lv==='m'?(lvPassed(id,'e')||legacyPass(id)):lvPassed(id,'m'));
 const mastered=id=>isG(id)&&GLV.every(l=>lvPassed(id,l));
 function isDone(id){if(isG(id)) return lvPassed(id,'e')||legacyPass(id);const d=S.done[id];if(!d) return false;if(d.ok) return true;return (d.best||0)>=passMark(d.n||1)}
 function logAct(k,n){const t=todayK(),d=S.log[t]||(S.log[t]={});d[k]=(d[k]||0)+(n||1)}
@@ -101,6 +106,62 @@ const deckStat=id=>{const it=WORDS.filter(w=>w.deck===id);let m=0,l=0;it.forEach
 function nextUp(){for(const sec of ['grammar','pronunciation','writing','speaking']){const o=SECS[sec],i=o.list.findIndex(l=>!isDone(l.id));if(i>=0) return {sec,i,l:o.list[i],o}}return null}
 function getQ(qid){if(qid.includes('.')){const [id,lv]=qid.split('.');return GX[id]&&GX[id].q&&GX[id].q[lv]||null}const L=LES[qid];return L&&L.l.quiz||null}
 const mistKeys=()=>Object.keys(S.mist).filter(k=>{const [qid,i]=k.split('#'),q=getQ(qid);return q&&q[+i]}).sort((a,b)=>(S.mist[a].at||0)-(S.mist[b].at||0));
+
+/* ---------- day plan: 21 days, about 60–75 minutes each ---------- */
+/* A day moves on only when every task is done; the next visit then opens the next day.
+   Skipping ahead is allowed after a hold-to-confirm. */
+const PLAN_LEN=21;
+const BUNDLE=(()=>{const seq='PWSPWPSPWSPWPSPWSPWSP',c={P:0,W:0,S:0};return [...seq].map(t=>({t,i:c[t]++}))})();
+const prec=n=>{const L=S.plan.L;return L[n]||(L[n]={s:todayK(),d:'',k:0,v:0,r:0})};
+function unitFor(n){if(n<=GRAMMAR.length) return GRAMMAR[n-1];const R=prec(n);if(R.g===undefined){const u=GRAMMAR.find(l=>!lvPassed(l.id,'h'));R.g=u?u.id:''}return R.g?LES[R.g].l:null}
+function dayTasks(n){
+ const R=prec(n),T=[],q=vqueue('all').q.length;
+ if(n<=GRAMMAR.length){const L=GRAMMAR[n-1],e=lvPassed(L.id,'e')||legacyPass(L.id),m=lvPassed(L.id,'m');
+  T.push({k:'g',name:`Grammar · Unit ${pad(n)}`,t:L.t,sub:`Easy ${e?'✓':'–'} · Medium ${m?'✓':'–'} · pass each with 8/10`,mins:35,href:SECS.grammar.href(n-1),done:m});}
+ else{const L=unitFor(n);
+  if(L){const i=LES[L.id].i,h=lvPassed(L.id,'h');T.push({k:'g',name:`Grammar · Unit ${pad(i+1)} Hard`,t:L.t,sub:`Hard level ${h?'✓':'–'} · pass with 8/10`,mins:20,href:SECS.grammar.href(i),done:h})}
+  else{const mk=mistKeys().length;T.push({k:'g',name:'Grammar review',t:'One round of your mistakes list',sub:mk?`${mk} on your list`:'Your list is empty',mins:15,href:'#review',done:(R.r||0)>=1||!mk})}}
+ T.push({k:'v',name:'Vocabulary',t:'Review 10 cards',sub:`${Math.min(10,R.v||0)} of 10 done${!q&&(R.v||0)<10?' · no cards left today':''}`,mins:8,href:'#vocabulary',done:(R.v||0)>=10||!q});
+ const B=n<=BUNDLE.length?BUNDLE[n-1]:null;
+ if(B&&B.t==='P'){const L=PRON[B.i],d=isDone(L.id);T.push({k:'o',name:`Pronunciation · Lesson ${pad(B.i+1)}`,t:L.t,sub:`Pass the lesson practice ${d?'✓':'–'}`,mins:15,href:SECS.pronunciation.href(B.i),done:d})}
+ else if(B&&B.t==='W'){const L=WLESS[B.i],K=WTASKS[B.i],a=isDone(L.id),b=isDone(K.id);T.push({k:'o',name:`Writing · Lesson and task ${pad(B.i+1)}`,t:`${L.t}, then “${K.t}”`,sub:`Lesson ${a?'✓':'–'} · Task ${b?'✓':'–'}`,mins:30,href:a?'#writing-t'+(B.i+1):SECS.writing.href(B.i),done:a&&b})}
+ else if(B&&B.t==='S'){const L=SLESS[B.i],K=SITUATIONS[B.i],a=isDone(L.id),b=isDone(K.id);T.push({k:'o',name:`Speaking · Lesson and practice ${pad(B.i+1)}`,t:`${L.t}, then “${K.t}”`,sub:`Lesson ${a?'✓':'–'} · Practice ${b?'✓':'–'}`,mins:25,href:a?'#speaking-p'+(B.i+1):SECS.speaking.href(B.i),done:a&&b})}
+ return T;
+}
+const dayFull=n=>dayTasks(n).every(t=>t.done);
+function ensurePlan(){
+ if(S.plan&&S.plan.n>=1) return;
+ /* first time: skip past days whose lessons are already finished */
+ S.plan={n:1,L:{}};let n=1;
+ while(n<=GRAMMAR.length&&dayTasks(n).filter(t=>t.k!=='v').every(t=>t.done)){S.plan.L[n]={s:'',d:'pre',k:0,v:10,r:0};n++}
+ S.plan.n=n;prec(n);save();
+}
+function startDay(n){S.plan.n=n;const R=prec(n);R.s=todayK();save()}
+/* called when the page opens: a finished day hands over to the next one */
+function rollDay(){const n=S.plan.n,R=prec(n);if(R.d&&!R.k){startDay(n+1);U.dayMsg=`Day ${n} is done. Day ${n+1} starts now.`;return true}return false}
+function checkDay(){const n=S.plan.n,R=prec(n);if(!R.d&&dayFull(n)){R.d=todayK();save();toast(`Day ${n} complete. Day ${n+1} opens on your next visit.`);return true}return false}
+function dayCount(){return Math.max(PLAN_LEN,S.plan.n)}
+function stripHTML(){const n=S.plan.n,c=dayCount();let h='';for(let i=1;i<=c;i++){const R=S.plan.L[i],cls=i===n?'now'+(R&&R.d?' ok':''):R&&R.k?'skip':R&&R.d?'ok':i<n?'skip':'';h+=`<i class="${cls}" title="Day ${i}${R&&R.d&&R.d!=='pre'?' · done '+fmtDate(R.d):R&&R.d==='pre'?' · done before the plan':R&&R.k?' · skipped':i===n?' · today':''}"></i>`}return `<div class="dstrip" style="--c:${c}" role="img" aria-label="Day ${n} of ${c}">${h}</div>`}
+function dayHTML(){
+ const n=S.plan.n,R=prec(n),T=dayTasks(n),dn=T.filter(t=>t.done).length,mins=T.reduce((a,t)=>a+t.mins,0),done=!!R.d,next=T.find(t=>!t.done);
+ return `<div class="day ${done?'isdone':''}"><div class="dayhd"><div><span class="kicker">${n<=PLAN_LEN?`Day plan · ${PLAN_LEN} days`:'Extra days · Hard levels and review'}</span><h1 class="nexth">Day <em>${pad(n)}</em>${n<=PLAN_LEN?`<small> of ${PLAN_LEN}</small>`:''}</h1></div><div class="dmeta"><b>${dn}/${T.length}</b><span>tasks done</span><b>~${mins}</b><span>minutes</span><b>${streaks()}</b><span>day streak</span></div></div>
+ ${stripHTML()}
+ <div class="dtasks">${T.map(t=>`<a class="dt ${t.done?'ok':''}" href="${t.href}"><span class="box">${t.done?ICON.check:''}</span><span class="dtx"><b>${t.name}</b><span>${esc(t.t)}</span><span class="note">${t.sub}</span></span><span class="dmin">${t.mins} min</span></a>`).join('')}</div>
+ ${done?`<div class="dfin"><b>Day ${n} complete.</b><span>Day ${n+1} opens next time you visit. Ready now?</span><button class="btn acc" data-act="dnext">Start Day ${n+1}</button></div>`
+ :`<div class="row dact"><a class="btn acc" href="${next.href}">Continue: ${next.name.split(' · ')[0]}</a><button class="btn ghost sm" data-act="dskip">Go to Day ${n+1}</button></div><p class="note">Ticks appear by themselves as you work. The day moves on only when all ${T.length} are done.</p>`}</div>`;
+}
+/* hold-to-confirm skip dialog */
+let holdT=0,holdOn=false;
+function skipOpen(){const n=S.plan.n,T=dayTasks(n),left=T.filter(t=>!t.done),pct=Math.round((T.length-left.length)/T.length*100);
+ $('#skipb').innerHTML=`<span class="kicker" style="color:var(--bad)">Day ${n} isn’t finished</span><h2 id="skh">Are you sure you want to go to Day ${n+1}?</h2>
+ <div class="skring" style="--p:${pct}"><b>${T.length-left.length}/${T.length}</b><span>done</span></div>
+ <p style="margin:0 0 6px">Still open on Day ${n}:</p><ul class="skl">${left.map(t=>`<li><b>${t.name}</b> <span class="note" style="margin:0">${esc(t.t)}</span></li>`).join('')}</ul>
+ <p class="note">Day ${n} will be marked as skipped on your plan. Its lessons stay open, so you can finish them any time.</p>
+ <div class="row" style="margin-top:16px"><button class="btn" data-act="close" id="skstay">Stay on Day ${n}</button><button class="btn ghost hold" id="skhold" aria-describedby="skhint"><span class="fill"></span><span class="lbl">Hold to go to Day ${n+1}</span></button></div><p class="note" id="skhint">Press and hold for 1.5 seconds.</p>`;
+ $('#skip').classList.add('open');setTimeout(()=>{const b=$('#skstay');if(b) b.focus()},30)}
+function holdStart(e){if(holdOn) return;const b=$('#skhold');if(!b) return;if(e&&e.type==='pointerdown') try{b.setPointerCapture(e.pointerId)}catch(x){}holdOn=true;b.classList.add('on');holdT=setTimeout(()=>{holdOn=false;b.classList.remove('on');doSkip()},1500)}
+function holdStop(){if(!holdOn) return;holdOn=false;clearTimeout(holdT);const b=$('#skhold');if(b) b.classList.remove('on')}
+function doSkip(){const n=S.plan.n;prec(n).k=1;$('#skip').classList.remove('open');startDay(n+1);toast(`Day ${n} skipped. Day ${n+1} starts now.`);location.hash='#home';render();scrollTo(0,0)}
 
 /* ---------- small UI ---------- */
 let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}
@@ -136,7 +197,7 @@ function quizHTML(qid,title){const n=(getQ(qid)||[]).length;return `<div class="
 function gPractice(id){
  let cur=U.lv[id]||'e';if(!lvOpen(id,cur)) cur='e';
  const tabs=GLV.map(l=>{const open=lvOpen(id,l),r=lvRec(id,l);return `<button class="lvtab" data-act="lvtab" data-id="${id}" data-lv="${l}" aria-pressed="${cur===l}" ${open?'':'disabled aria-disabled="true"'}><span>${LVN[l]} ${open?'':ICON.lock}</span><small>${r?`best ${r.best}/10${(r.best||0)>=PASS?' ✓':''}`:open?'10 questions':'locked'}</small></button>`}).join('');
- const msg=!lvOpen(id,'m')?'Score 7 or more on Easy to unlock Medium and Hard.':mastered(id)?'All three levels passed. This unit is mastered.':'Pass each level with 7 or more out of 10.';
+ const msg=!lvOpen(id,'m')?'Score 8 or more on Easy to unlock Medium.':!lvOpen(id,'h')?'Score 8 or more on Medium to unlock Hard.':mastered(id)?'All three levels passed. This unit is mastered.':'Pass each level with 8 or more out of 10.';
  return `<div class="quiz" id="quiz"><div class="row sb"><h2>Practice</h2><span class="num small mut">30 questions</span></div><div class="lvtabs" role="group" aria-label="Difficulty">${tabs}</div><p class="lockmsg">${msg}</p>${quizBody(id+'.'+cur)}</div>`;
 }
 
@@ -242,30 +303,18 @@ setInterval(()=>{if(TM.end&&Date.now()>=TM.end){tFinish(false);if(route().tab===
 
 /* ---------- home ---------- */
 function vHome(){
- const nx=nextUp(),t=S.log[todayK()]||{},{due,fresh}=vqueue('all'),mk=mistKeys().length,h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ const nx=nextUp(),mk=mistKeys().length,h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
  const dstr=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
- const studied=S.study[todayK()]||0;
- const plan=[['Grammar','Pass one practice level',(t.g||0)>=1,nx&&nx.sec==='grammar'?SECS.grammar.href(nx.i):'#grammar'],
-  ['Vocabulary',due.length+fresh.length?`Review ${Math.min(10,due.length+fresh.length)} cards`:'All cards done for today',(t.v||0)>=10||!(due.length+fresh.length),'#vocabulary'],
-  ['Pronunciation','One listening drill or shadowing',(t.p||0)>=1,'#pronunciation'],
-  ['Writing or speaking','One task or lesson',((t.w||0)+(t.s||0))>=1,'#writing'],
-  ['Study time',`${studied} of ${S.goal} minutes`,studied>=S.goal,'#home']];
- let head;
- if(!nx) head=`<h1 class="nexth">Every lesson is complete.</h1><p class="nextsub">Keep your cards and mistakes list going, and write or speak every day.</p>`;
- else if(nx.sec==='grammar') head=`<h1 class="nexth">Unit <em>${pad(nx.i+1)}</em> is next.</h1><p class="nextsub">${esc(nx.l.t)}</p>`;
- else head=`<h1 class="nexth">${nx.o.name} lesson <em>${pad(nx.i+1)}</em> is next.</h1><p class="nextsub">${esc(nx.l.t)}</p>`;
  const groups=[['A2','Foundations'],['B1','Intermediate'],['B2','Upper-intermediate']];
  const contents=groups.map(([lv,name])=>`<div class="chead"><h2>${name}</h2><span class="lv">${lv}</span></div>`+GRAMMAR.map((l,i)=>l.lvl!==lv?'':`<a class="crow ${nx&&nx.l.id===l.id?'next':''} ${isDone(l.id)?'done':''}" href="${SECS.grammar.href(i)}"><span class="cn">${pad(i+1)}</span><span class="ct">${esc(l.t)}</span><span class="dots"></span>${lvMarks(l.id)}</a>`).join('')).join('');
  const pr=(sec)=>{const o=SECS[sec];return o.list.filter(l=>isDone(l.id)).length};
  const wDone=pr('writing')+WTASKS.filter(x=>isDone(x.id)).length,sDone=pr('speaking')+SITUATIONS.filter(x=>isDone(x.id)).length,vM=WORDS.filter(w=>S.vocab[w.k]&&S.vocab[w.k].b>=4).length;
  const other=[['Pronunciation','#pronunciation',pr('pronunciation'),PRON.length],['Vocabulary','#vocabulary',vM,WORDS.length],['Writing','#writing',wDone,WLESS.length+WTASKS.length],['Speaking','#speaking',sDone,SLESS.length+SITUATIONS.length]];
  return `<section class="band"><div class="wrap home"><div>
- <p class="hello">${dstr} · ${greet}${S.name?', '+esc(S.name):''}</p>${head}
- <div class="row">${nx?`<a class="btn acc" href="${nx.o.href(nx.i)}">Continue</a>`:''}${mk?`<a class="btn ghost" href="#review">Review ${mk} mistake${mk===1?'':'s'}</a>`:''}</div>
+ <p class="hello">${dstr} · ${greet}${S.name?', '+esc(S.name):''}${mk?` · <a href="#review">${mk} mistake${mk===1?'':'s'} to review</a>`:''}</p>${dayHTML()}
  <div class="contents"><div class="chead"><h2 style="font-size:24px">Grammar contents</h2><span class="note" style="margin:0">E · M · H = easy, medium, hard</span></div>${contents}</div>
  <div class="others">${other.map(([n,h,a,b])=>`<a class="orow" href="${h}"><b>${n}</b><span class="pbar"><i style="width:${b?a/b*100:0}%"></i></span><span class="num">${a}/${b}</span></a>`).join('')}</div>
- </div><aside class="side">${timerHTML()}${weekHTML()}
- <div class="panel2"><h2>Today</h2><div class="plan">${plan.map(([a,b,ok,href])=>`<a class="pl ${ok?'ok':''}" href="${href}"><span class="box">${ok?ICON.check:''}</span><span><b>${a}</b><span class="note" style="margin:0">${b}</span></span></a>`).join('')}</div><p class="note">Ticks appear by themselves as you work.</p></div></aside></div></section>`;
+ </div><aside class="side">${timerHTML()}${weekHTML()}</aside></div></section>`;
 }
 
 /* ---------- vocabulary ---------- */
@@ -395,7 +444,7 @@ function view(r){
  return vList(r.tab);
 }
 function paintHeader(){const mk=mistKeys().length;$('#hstreak').textContent=`${streaks()}d streak`;const b=$('#rvbadge');if(b){b.textContent=mk||'';b.hidden=!mk}paintTimer(false)}
-function render(){const r=route();$('#view').innerHTML=view(r);document.body.classList.toggle('nomarks',!U.marks);document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===r.tab) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paintHeader()}
+function render(){if(S.plan) checkDay();const r=route();$('#view').innerHTML=view(r);document.body.classList.toggle('nomarks',!U.marks);document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===r.tab) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paintHeader()}
 function safeRender(){const a=document.activeElement;if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&$('#view').contains(a)) return;render()}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 window.addEventListener('hashchange',()=>{U.rv=null;U.flip=false;render();window.scrollTo(0,0)});
@@ -405,10 +454,10 @@ const ACT={
  qmc:b=>{const q=b.dataset.q;(U.qa[q]||(U.qa[q]={}))[+b.dataset.i]=+b.dataset.v;keepScroll(render)},
  qcheck:b=>{const qid=b.dataset.q,items=quizItems(qid),ans=U.qa[qid]||{};U.qs[qid]=1;let score=0;
   items.forEach((it,i)=>{const r=isRight(it.q,ans[i]);if(r){score++;const m=S.mist[it.k];if(m){if(qid==='rv'){m.c=(m.c||0)+1;if(m.c>=2) delete S.mist[it.k]}else delete S.mist[it.k]}}else S.mist[it.k]={c:0,at:Date.now()}});
-  if(qid==='rv') logAct('r');
-  else if(qid.includes('.')){const [id,lv]=qid.split('.');let d=S.done[id];if(!d||!d.lv) d=S.done[id]=Object.assign(d?{legacy:d}:{},{lv:{}});const prev=d.lv[lv],wasOpen=lvOpen(id,'m'),wasM=mastered(id);
+  if(qid==='rv'){logAct('r');if(S.plan) prec(S.plan.n).r=(prec(S.plan.n).r||0)+1}
+  else if(qid.includes('.')){const [id,lv]=qid.split('.');let d=S.done[id];if(!d||!d.lv) d=S.done[id]=Object.assign(d?{legacy:d}:{},{lv:{}});const prev=d.lv[lv],wasOpen=lvOpen(id,'m'),wasH=lvOpen(id,'h'),wasM=mastered(id);
    d.lv[lv]={best:Math.max(score,prev?prev.best||0:0),n:items.length,d:todayK()};logAct('g');
-   if(!wasOpen&&lvOpen(id,'m')) toast('Medium and Hard are now unlocked.');else if(!wasM&&mastered(id)) toast('All three levels passed. Unit mastered.');}
+   if(!wasOpen&&lvOpen(id,'m')) toast('8 or more. Medium is now unlocked.');else if(!wasH&&lvOpen(id,'h')) toast('8 or more. Hard is now unlocked.');else if(!wasM&&mastered(id)) toast('All three levels passed. Unit mastered.');}
   else{const L=LES[qid],prev=S.done[qid],was=isDone(qid);S.done[qid]={best:Math.max(score,prev?prev.best||0:0),n:items.length,d:todayK()};logAct(SECS[L.sec].code);if(!was&&isDone(qid)) toast('Lesson complete.')}
   save();keepScroll(render);const qz=$('#quiz');if(qz&&qz.getBoundingClientRect().bottom<80) qz.scrollIntoView({block:'start'})},
  qretry:b=>{const q=b.dataset.q;U.qa[q]={};U.qs[q]=0;if(q==='rv'){U.rv=mistKeys().slice(0,10);if(!U.rv.length) U.rv=null}render();const qz=$('#quiz');if(qz) qz.scrollIntoView({block:'start'})},
@@ -433,7 +482,7 @@ const ACT={
  deck:b=>{U.deck=b.dataset.d;U.flip=false;render()},
  grade:b=>{const {q}=vqueue(U.deck),w=q[0];if(!w) return;const g=b.dataset.g,k=todayK(),v=S.vocab[w.k];let box=v?v.b:0,due;
   if(g==='again'){box=1;due=k}else if(g==='hard'){box=Math.max(1,box);due=addDays(k,1)}else{box=Math.min(6,box+1);due=addDays(k,INT[box])}
-  if(!v){if(S.newLog.d!==k) S.newLog={d:k,n:0};S.newLog.n++}S.vocab[w.k]={b:box,due,t:Date.now()};U.flip=false;U.vsent='';logAct('v');save();render()},
+  if(!v){if(S.newLog.d!==k) S.newLog={d:k,n:0};S.newLog.n++}S.vocab[w.k]={b:box,due,t:Date.now()};U.flip=false;U.vsent='';logAct('v');if(S.plan) prec(S.plan.n).v=(prec(S.plan.n).v||0)+1;save();render()},
  vcheck:async()=>{const {q}=vqueue(U.deck),w=q[0],s=(U.vsent||'').trim(),out=$('#vres');if(!w||!cap.sample) return;if(wc(s)<3){toast('Write a full sentence first.');return}out.textContent='Checking…';
   try{await cap.sample(`An English learner (first language Indonesian) wrote this sentence to practise "${w.w}" (${w.m}). Reply in at most three short lines of plain text: first "Correct." or "Almost." or "Not quite."; then a corrected or more natural version; then one short tip in simple English. No other text.\nSentence: ${s}`,{modelTier:'quick',onText:({text})=>{if(text) out.textContent=text}})}catch(e){out.textContent=AIERR(e)}},
  tmodel:b=>{U.model[b.dataset.id]=!U.model[b.dataset.id];if(U.model[b.dataset.id]) logAct('w');render()},
@@ -454,7 +503,12 @@ const ACT={
  tadd:()=>{tSet(Object.assign({},TM,{end:TM.end+300000,dur:TM.dur+300}));paintTimer(true)},
  tstop:()=>{const m=logStudy(TM.dur-tRem());tSet(Object.assign({},TM,{end:null,left:null,done:false}));toast(m?`${m} minutes added to your week.`:'Timer stopped.');if(route().tab==='home') render();else paintTimer(true)},
  settings:()=>{$('#ovh').textContent='Settings';$('#s-name').value=S.name;$('#s-goal').value=S.goal;$('#s-theme').value=themePref();U.reset=false;$('#resetb').textContent='Reset all progress';setSync(syncState);$('#ov').classList.add('open');$('#s-name').focus()},
- theme:()=>{const n=effTheme()==='dark'?'light':'dark';setTheme(n);const st=$('#s-theme');if(st) st.value=n;toast(n==='dark'?'Dark theme on.':'Light theme on.')},
+ theme:()=>dispOpen(),
+ dtheme:b=>{setTheme(b.dataset.v);const st=$('#s-theme');if(st) st.value=themePref();$('#dispb').innerHTML=dispHTML()},
+ dzoom:b=>{DP.z=b.dataset.v;saveDP();applyZoom();$('#dispb').innerHTML=dispHTML()},
+ focus:()=>{if(document.body.classList.contains('focus')) focusOff();else{ACT.close();focusOn()}},
+ dnext:()=>{const n=S.plan.n;if(!prec(n).d){skipOpen();return}startDay(n+1);toast(`Day ${n+1} starts now.`);render();scrollTo(0,0)},
+ dskip:()=>{if(prec(S.plan.n).d) ACT.dnext();else skipOpen()},
  close:()=>document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open')),
  ssave:()=>{S.name=$('#s-name').value.trim().slice(0,40);const g=+$('#s-goal').value;if(g>=10&&g<=480) S.goal=Math.round(g);save();ACT.close();render();toast('Saved.')},
  backup:()=>copyText(JSON.stringify(S)),
@@ -464,7 +518,11 @@ const ACT={
  reset:b=>{if(!U.reset){U.reset=true;b.textContent='Tap again to erase everything';return}const nm=S.name,gl=S.goal;S=norm(blank());S.name=nm;S.goal=gl;save();ACT.close();render();toast('Progress reset.')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled) return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') ACT.close();const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList){if(t.classList.contains('vcard')){e.preventDefault();ACT.flip()}else if(t.classList.contains('gm')){e.preventDefault();ACT.gnote(t)}}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#skhold')){e.preventDefault();holdStart(e)}});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(holdOn&&(ev!=='pointerleave'||e.target.id==='skhold')) holdStop()},true));
+document.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&holdOn) holdStop()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#skhold')) e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.id==='skhold'){e.preventDefault();holdStart();return}if(e.key==='Escape'){holdStop();if(document.body.classList.contains('focus')&&!document.querySelector('.ov.open')){focusOff();return}ACT.close()}const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList){if(t.classList.contains('vcard')){e.preventDefault();ACT.flip()}else if(t.classList.contains('gm')){e.preventDefault();ACT.gnote(t)}}});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o) ACT.close()}));
 let inT=0;
 const INP={
@@ -474,7 +532,7 @@ const INP={
  vsent:t=>{U.vsent=t.value}
 };
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&INP[t.dataset.inp];if(f) f(t)});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.chg==='theme'){setTheme(t.value);return}if(t.dataset&&t.dataset.chg==='marks'){U.marks=t.checked;document.body.classList.toggle('nomarks',!U.marks);if(!U.marks) document.querySelectorAll('.pnote').forEach(x=>x.hidden=true),document.querySelectorAll('.gm.sel').forEach(x=>x.classList.remove('sel'))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.chg==='theme'){setTheme(t.value);return}if(t.dataset&&t.dataset.chg==='rest'){DP.rest=t.checked;saveDP();restAt=Date.now();toast(t.checked?'Eye-rest reminders are on.':'Eye-rest reminders are off.');return}if(t.dataset&&t.dataset.chg==='marks'){U.marks=t.checked;document.body.classList.toggle('nomarks',!U.marks);if(!U.marks) document.querySelectorAll('.pnote').forEach(x=>x.hidden=true),document.querySelectorAll('.gm.sel').forEach(x=>x.classList.remove('sel'))}});
 
 /* ---------- voice: Claude first, browser as fallback ---------- */
 function webTTS(){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined') return null;let cb=()=>{};
@@ -508,8 +566,8 @@ async function boot(){
   ref.onSnapshot(snap=>{const cached=!!(snap.metadata&&snap.metadata.fromCache);if(cached&&!snap.exists) return;const wasFirst=first;if(!cached){first=false;clearTimeout(timer)}
    if(!snap.exists){if(wasFirst&&!cached) flush();if(!cached) setSync('synced');return}
    const d=snap.data()||{};
-   if(wasFirst){const m=merge(d,S),changed=JSON.stringify(m)!==JSON.stringify(norm(JSON.parse(JSON.stringify(d))));S=m;writeLocal();safeRender();if(changed&&!cached){S.updated=Date.now();writeLocal();flush()}}
-   else if((+d.updated||0)>S.updated&&!dirty){S=norm(JSON.parse(JSON.stringify(d)));writeLocal();safeRender()}
+   if(wasFirst){const m=merge(d,S),changed=JSON.stringify(m)!==JSON.stringify(norm(JSON.parse(JSON.stringify(d))));S=m;ensurePlan();if(rollDay()) toast(U.dayMsg);writeLocal();safeRender();if(changed&&!cached){S.updated=Date.now();writeLocal();flush()}}
+   else if((+d.updated||0)>S.updated&&!dirty){S=norm(JSON.parse(JSON.stringify(d)));ensurePlan();writeLocal();safeRender()}
    if(!cached) setSync('synced')},()=>{clearTimeout(timer);setSync('error')})}catch(e){setSync('local')}
 }
 
@@ -517,9 +575,10 @@ async function boot(){
 /* ---------- theme: auto (device or host), light, dark ---------- */
 const THK='daily-english:theme',ROOT=document.documentElement,MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 let hostTheme=window.__hostTheme||null,mine;
-const themePref=()=>{try{const t=localStorage.getItem(THK);return t==='light'||t==='dark'?t:'auto'}catch(e){return 'auto'}};
-const effTheme=()=>{const a=ROOT.getAttribute('data-theme');if(a==='light'||a==='dark') return a;return MQ&&MQ.matches?'dark':'light'};
-function paintThemeBtn(){const b=$('#themeb');if(!b) return;const dk=effTheme()==='dark',l=dk?'Switch to light theme':'Switch to dark theme';b.classList.toggle('isdark',dk);b.setAttribute('aria-label',l);b.title=l}
+const THEMES=[['auto','Device'],['light','Light'],['grey','Calm grey'],['sepia','Sepia'],['dark','Dark']];
+const themePref=()=>{try{const t=localStorage.getItem(THK);return THEMES.some(x=>x[0]===t&&t!=='auto')?t:'auto'}catch(e){return 'auto'}};
+const effTheme=()=>{const a=ROOT.getAttribute('data-theme');if(a==='dark') return 'dark';if(a) return 'light';return MQ&&MQ.matches?'dark':'light'};
+function paintThemeBtn(){const b=$('#themeb');if(!b) return;const dk=effTheme()==='dark',l='Display: theme, text size, eye rest';b.classList.toggle('isdark',dk);b.setAttribute('aria-label',l);b.title=l}
 function applyTheme(){const p=themePref();mine=p==='auto'?(hostTheme||null):p;
  if(mine) ROOT.setAttribute('data-theme',mine);else ROOT.removeAttribute('data-theme');
  paintThemeBtn()}
@@ -527,9 +586,32 @@ function setTheme(p){try{if(p==='auto') localStorage.removeItem(THK);else localS
 try{new MutationObserver(()=>{const a=ROOT.getAttribute('data-theme');if(a===mine) return;hostTheme=a;if(themePref()!=='auto'&&a!==themePref()) applyTheme();else paintThemeBtn()}).observe(ROOT,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 if(MQ){const f=()=>paintThemeBtn();MQ.addEventListener?MQ.addEventListener('change',f):MQ.addListener&&MQ.addListener(f)}
 
+/* ---------- display: themes, text size, focus mode, eye rest ---------- */
+const DPK='daily-english:display',ZOOMS=[['0.92','S'],['1','M'],['1.1','L'],['1.22','XL']];
+let DP=(()=>{try{return Object.assign({z:'1',rest:false},JSON.parse(localStorage.getItem(DPK)||'{}'))}catch(e){return {z:'1',rest:false}}})();
+function saveDP(){try{localStorage.setItem(DPK,JSON.stringify(DP))}catch(e){}}
+function applyZoom(){ROOT.style.setProperty('--z',DP.z)}
+function dispHTML(){const t=themePref();
+ return `<div class="row sb"><h2 id="dph" style="margin:0">Display</h2><button class="iconbtn" data-act="close" aria-label="Close">×</button></div>
+ <p class="note">Easier on the eyes: calm grey and sepia have softer contrast than pure white.</p>
+ <h3 class="dlbl">Theme</h3><div class="swatches">${THEMES.map(([v,n])=>`<button class="sw sw-${v}" data-act="dtheme" data-v="${v}" aria-pressed="${t===v}"><i></i><span>${n}</span></button>`).join('')}</div>
+ <h3 class="dlbl">Text size</h3><div class="zooms" role="group" aria-label="Text size">${ZOOMS.map(([v,n])=>`<button class="preset" data-act="dzoom" data-v="${v}" aria-pressed="${DP.z===v}">${n}</button>`).join('')}</div>
+ <h3 class="dlbl">Focus mode</h3><p class="note" style="margin-top:0">Hides the menu and opens full screen. Press Esc or “Exit focus” to leave.</p><button class="btn acc" data-act="focus">Start focus mode</button>
+ <h3 class="dlbl">Eye rest</h3><label class="switch"><input type="checkbox" data-chg="rest" ${DP.rest?'checked':''}> Every 20 minutes, remind me to look at something far away for 20 seconds</label>`}
+function dispOpen(){$('#dispb').innerHTML=dispHTML();$('#disp').classList.add('open');setTimeout(()=>{const b=$('#dispb [aria-pressed=true]');if(b) b.focus()},30)}
+function paintFocus(){const f=$('#ftime'),c=$('#tchip');if(f) f.textContent=c&&!c.hidden?c.textContent.trim():''}
+function focusOn(){document.body.classList.add('focus');paintFocus();try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement) el.requestFullscreen().catch(()=>{})}catch(e){}}
+function focusOff(){document.body.classList.remove('focus');try{if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement) document.body.classList.remove('focus')});
+let restAt=Date.now();
+setInterval(()=>{if(document.hidden){restAt=Date.now();return}paintFocus();if(DP.rest&&Date.now()-restAt>=20*60*1000){restAt=Date.now();toast('Eye break: look at something about 6 metres away for 20 seconds.')}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) restAt=Date.now()});
+
 /* ---------- start ---------- */
-applyTheme();
+applyTheme();applyZoom();
+ensurePlan();rollDay();
 if(TM.end&&Date.now()>=TM.end) tFinish(true);
 render();boot();
+if(U.dayMsg) setTimeout(()=>toast(U.dayMsg),400);
 if(firstRun&&!(window.claude&&typeof window.claude.use==='function')){ACT.settings();$('#ovh').textContent='Welcome! What should we call you?';$('#s-name').placeholder='Your name'}
 }
